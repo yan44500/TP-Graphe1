@@ -35,26 +35,24 @@ public class BinaryPathReader extends BinaryReader implements PathReader {
         checkVersionOrThrow(dis.readInt());
 
         // Read map ID and check against graph.
-        String mapId = readFixedLengthString(BinaryGraphReader.MAP_ID_FIELD_LENGTH, "UTF-8");
+        final String mapId = readFixedLengthString(BinaryGraphReader.MAP_ID_FIELD_LENGTH, "UTF-8");
 
         if (!mapId.equals(graph.getMapId())) {
             throw new MapMismatchException(mapId, graph.getMapId());
         }
 
         // Number of nodes in the path (without first and last).
-        int nbNodes = dis.readInt();
+        final int nbNodes = dis.readInt();
 
         // Skip (duplicate) first and last node
         readNode(graph);
         readNode(graph);
 
         // Read intermediate nodes:
-        ArrayList<Node> nodes = new ArrayList<Node>();
+        final ArrayList<Node> nodes = new ArrayList<Node>();
         for (int i = 0; i < nbNodes; ++i) {
             nodes.add(readNode(graph));
         }
-
-        this.dis.close();
 
         return Path.createFastestPathFromNodes(graph, nodes);
     }
@@ -66,7 +64,7 @@ public class BinaryPathReader extends BinaryReader implements PathReader {
      * 
      * @return The next node in the input stream.
      * 
-     * @throws IOException if something occurs while reading the note.
+     * @throws IOException               if something occurs while reading the note.
      * @throws IndexOutOfBoundsException if the node is not in the graph.
      */
     protected Node readNode(Graph graph) throws IOException {

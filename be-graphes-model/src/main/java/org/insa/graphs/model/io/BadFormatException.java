@@ -12,7 +12,7 @@ public class BadFormatException extends IOException {
     /**
      * 
      */
-    private static final long serialVersionUID = 1L;
+    private static final long serialVersionUID = 1270945933549613579L;
 
     /**
      *

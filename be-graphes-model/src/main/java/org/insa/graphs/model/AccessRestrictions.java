@@ -170,7 +170,7 @@ public class AccessRestrictions {
      * Create a new AccessRestrictions instances with the given restrictions.
      * 
      * @param restrictions Map of restrictions for this instance of
-     *        AccessRestrictions.
+     *                     AccessRestrictions.
      */
     public AccessRestrictions(EnumMap<AccessMode, AccessRestriction> restrictions) {
         this.restrictions = restrictions;
@@ -191,7 +191,7 @@ public class AccessRestrictions {
      * Check if the restriction associated with the given mode is one of the given
      * restrictions.
      * 
-     * @param mode Mode for which to check the restrictions.
+     * @param mode         Mode for which to check the restrictions.
      * @param restrictions List of queried restrictions for the mode.
      * 
      * @return {@code true} if the restriction of the given mode is one of the given
@@ -205,7 +205,7 @@ public class AccessRestrictions {
      * Check if the restriction for the given mode corresponds to the given
      * restriction.
      * 
-     * @param mode Mode for which the restriction should be checked.
+     * @param mode        Mode for which the restriction should be checked.
      * @param restriction Restriction to check against.
      * 
      * @return {@code true} if the restriction of the given mode corresponds to the
@@ -219,7 +219,7 @@ public class AccessRestrictions {
      * Check if the restriction associated to each given mode is one of the
      * restrictions. The restriction may not be the same for all modes.
      * 
-     * @param modes Modes for which restrictions should be checked.
+     * @param modes        Modes for which restrictions should be checked.
      * @param restrictions Set of wanted restrictions for the modes.
      * 
      * @return {@code true} if all the given modes are allowed for any of the given
@@ -227,10 +227,6 @@ public class AccessRestrictions {
      */
     public boolean areAllAllowedForAny(EnumSet<AccessMode> modes,
             EnumSet<AccessRestriction> restrictions) {
-        boolean allowed = true;
-        for (AccessMode mode: modes) {
-            allowed = allowed && isAllowedForAny(mode, restrictions);
-        }
-        return allowed;
+        return modes.stream().allMatch(mode -> isAllowedForAny(mode, restrictions));
     }
 }

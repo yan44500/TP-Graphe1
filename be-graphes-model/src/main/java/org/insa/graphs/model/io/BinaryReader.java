@@ -23,8 +23,8 @@ public abstract class BinaryReader implements AutoCloseable, Closeable {
      * the given magic number and at least the given minimum version.
      * 
      * @param magicNumber Magic number of files to be read.
-     * @param minVersion Minimum version of files to be read.
-     * @param dis Input stream from which to read.
+     * @param minVersion  Minimum version of files to be read.
+     * @param dis         Input stream from which to read.
      */
     protected BinaryReader(int magicNumber, int minVersion, DataInputStream dis) {
         this.magicNumber = magicNumber;
@@ -44,7 +44,7 @@ public abstract class BinaryReader implements AutoCloseable, Closeable {
      * @param version Version to check.
      * 
      * @throws BadVersionException if the given version is not greater than the
-     *         minimum version.
+     *                             minimum version.
      */
     protected void checkVersionOrThrow(int version) throws BadVersionException {
         if (version < this.minVersion) {
@@ -80,7 +80,7 @@ public abstract class BinaryReader implements AutoCloseable, Closeable {
      * 
      * @param b Byte to check.
      * 
-     * @throws IOException if an error occurs while reading the byte.
+     * @throws IOException        if an error occurs while reading the byte.
      * @throws BadFormatException if the byte read is not the expected one.
      */
     protected void checkByteOrThrow(int b) throws IOException {
@@ -93,7 +93,7 @@ public abstract class BinaryReader implements AutoCloseable, Closeable {
      * Read a byte array of fixed length from the input and convert it to a string
      * using the given charset, removing any trailing '\0'.
      * 
-     * @param length Number of bytes to read.
+     * @param length  Number of bytes to read.
      * @param charset Charset to use to convert the bytes into a string.
      * 
      * @return The convert string.

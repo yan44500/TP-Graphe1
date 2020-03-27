@@ -7,15 +7,15 @@ import java.util.EnumMap;
 import java.util.List;
 
 import org.insa.graphs.model.AccessRestrictions;
+import org.insa.graphs.model.AccessRestrictions.AccessMode;
+import org.insa.graphs.model.AccessRestrictions.AccessRestriction;
 import org.insa.graphs.model.Arc;
 import org.insa.graphs.model.Graph;
 import org.insa.graphs.model.GraphStatistics;
+import org.insa.graphs.model.GraphStatistics.BoundingBox;
 import org.insa.graphs.model.Node;
 import org.insa.graphs.model.Point;
 import org.insa.graphs.model.RoadInformation;
-import org.insa.graphs.model.AccessRestrictions.AccessMode;
-import org.insa.graphs.model.AccessRestrictions.AccessRestriction;
-import org.insa.graphs.model.GraphStatistics.BoundingBox;
 import org.insa.graphs.model.RoadInformation.RoadType;
 
 /**
@@ -32,7 +32,7 @@ public class BinaryGraphReader extends BinaryReader implements GraphReader {
     protected static final int MAP_ID_FIELD_LENGTH = 32;
 
     // List of observers
-    protected List<GraphReaderObserver> observers = new ArrayList<>();
+    protected final List<GraphReaderObserver> observers = new ArrayList<>();
 
     /**
      * Parse the given long value into a new instance of AccessRestrictions.
@@ -63,7 +63,7 @@ public class BinaryGraphReader extends BinaryReader implements GraphReader {
                 AccessMode.MOTORCAR, AccessMode.HEAVY_GOODS, null, AccessMode.PUBLIC_TRANSPORT };
 
         // fill maps...
-        EnumMap<AccessMode, AccessRestriction> restrictions = new EnumMap<>(AccessMode.class);
+        final EnumMap<AccessMode, AccessRestriction> restrictions = new EnumMap<>(AccessMode.class);
         long copyAccess = access;
         for (AccessMode mode: allModes) {
             if (mode == null) {
@@ -155,11 +155,12 @@ public class BinaryGraphReader extends BinaryReader implements GraphReader {
         checkVersionOrThrow(dis.readInt());
 
         // Read map id.
-        String mapId;
-        String mapName = "";
+        final String mapId;
+        final String mapName;
 
         if (getCurrentVersion() < 6) {
             mapId = "0x" + Integer.toHexString(dis.readInt());
+            mapName = ""; // No map name for older versions.
         }
         else {
             mapId = readFixedLengthString(MAP_ID_FIELD_LENGTH, "UTF-8");
@@ -169,15 +170,15 @@ public class BinaryGraphReader extends BinaryReader implements GraphReader {
         observers.forEach((observer) -> observer.notifyStartReading(mapId));
 
         // Number of descriptors and nodes.
-        int nbDesc = dis.readInt();
-        int nbNodes = dis.readInt();
+        final int nbDesc = dis.readInt();
+        final int nbNodes = dis.readInt();
 
         // Number of successors for each nodes.
-        int[] nbSuccessors = new int[nbNodes];
+        final int[] nbSuccessors = new int[nbNodes];
         int nbTotalSuccessors = 0;
 
         // Construct an array list with initial capacity of nbNodes.
-        ArrayList<Node> nodes = new ArrayList<Node>(nbNodes);
+        final ArrayList<Node> nodes = new ArrayList<Node>(nbNodes);
 
         // Read nodes.
         float minLongitude = Float.POSITIVE_INFINITY, minLatitude = Float.POSITIVE_INFINITY,
@@ -185,8 +186,8 @@ public class BinaryGraphReader extends BinaryReader implements GraphReader {
         observers.forEach((observer) -> observer.notifyStartReadingNodes(nbNodes));
         for (int node = 0; node < nbNodes; ++node) {
             // Read longitude / latitude.
-            float longitude = ((float) dis.readInt()) / 1E6f;
-            float latitude = ((float) dis.readInt()) / 1E6f;
+            final float longitude = ((float) dis.readInt()) / 1E6f;
+            final float latitude = ((float) dis.readInt()) / 1E6f;
 
             // Update minimum / maximum.
             minLongitude = Math.min(longitude, minLongitude);
@@ -208,7 +209,7 @@ public class BinaryGraphReader extends BinaryReader implements GraphReader {
         checkByteOrThrow(255);
 
         // Read descriptors.
-        RoadInformation[] descs = new RoadInformation[nbDesc];
+        final RoadInformation[] descs = new RoadInformation[nbDesc];
 
         // Read
         observers.forEach((observer) -> observer.notifyStartReadingDescriptors(nbDesc));
@@ -234,10 +235,10 @@ public class BinaryGraphReader extends BinaryReader implements GraphReader {
             for (int succ = 0; succ < nbSuccessors[node]; ++succ) {
 
                 // Read target node number.
-                int destNode = this.read24bits();
+                final int destNode = this.read24bits();
 
                 // Read information number.
-                int descrNum = this.read24bits();
+                final int descrNum = this.read24bits();
 
                 // Length of the arc.
                 float length;
@@ -253,10 +254,10 @@ public class BinaryGraphReader extends BinaryReader implements GraphReader {
                         nodes.get(destNode).getPoint()));
 
                 // Number of segments.
-                int nbSegments = dis.readUnsignedShort();
+                final int nbSegments = dis.readUnsignedShort();
 
                 // Chain of points corresponding to the segments.
-                ArrayList<Point> points = new ArrayList<Point>(nbSegments + 2);
+                final ArrayList<Point> points = new ArrayList<Point>(nbSegments + 2);
                 points.add(nodes.get(node).getPoint());
 
                 for (int seg = 0; seg < nbSegments; ++seg) {
@@ -271,12 +272,12 @@ public class BinaryGraphReader extends BinaryReader implements GraphReader {
 
                 points.add(nodes.get(destNode).getPoint());
 
-                RoadInformation info = descs[descrNum];
-                Node orig = nodes.get(node);
-                Node dest = nodes.get(destNode);
+                final RoadInformation info = descs[descrNum];
+                final Node orig = nodes.get(node);
+                final Node dest = nodes.get(destNode);
 
                 // Add successor to initial arc.
-                Arc arc = Node.linkNodes(orig, dest, length, info, points);
+                final Arc arc = Node.linkNodes(orig, dest, length, info, points);
                 if (info.isOneWay()) {
                     nbOneWayRoad++;
                 }
@@ -288,8 +289,6 @@ public class BinaryGraphReader extends BinaryReader implements GraphReader {
         checkByteOrThrow(253);
 
         observers.forEach((observer) -> observer.notifyEndReading());
-
-        this.dis.close();
 
         return new Graph(mapId, mapName, nodes,
                 new GraphStatistics(

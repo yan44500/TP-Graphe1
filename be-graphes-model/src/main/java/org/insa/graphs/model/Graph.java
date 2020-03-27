@@ -32,9 +32,9 @@ public final class Graph {
     /**
      * Create a new graph with the given ID, name, nodes and information.
      * 
-     * @param mapId ID of the map corresponding to this graph.
-     * @param mapName Name of the map corresponding to this graph.
-     * @param nodes List of nodes for this graph.
+     * @param mapId           ID of the map corresponding to this graph.
+     * @param mapName         Name of the map corresponding to this graph.
+     * @param nodes           List of nodes for this graph.
      * @param graphStatistics Information for this graph.
      */
     public Graph(String mapId, String mapName, List<Node> nodes, GraphStatistics graphStatistics) {
@@ -98,20 +98,20 @@ public final class Graph {
      * @return Transpose graph of this graph.
      */
     public Graph transpose() {
-        ArrayList<Node> trNodes = new ArrayList<>(nodes.size());
+        final ArrayList<Node> trNodes = new ArrayList<>(nodes.size());
         for (Node node: nodes) {
             trNodes.add(new Node(node.getId(), node.getPoint()));
         }
         for (Node node: nodes) {
-            Node orig = trNodes.get(node.getId());
+            final Node orig = trNodes.get(node.getId());
             for (Arc arc: node.getSuccessors()) {
                 if (arc.getRoadInformation().isOneWay()) {
-                    Node dest = trNodes.get(arc.getDestination().getId());
+                    final Node dest = trNodes.get(arc.getDestination().getId());
                     dest.addSuccessor(new ArcBackward(new ArcForward(orig, dest, arc.getLength(),
                             arc.getRoadInformation(), arc.getPoints())));
                 }
                 else if (arc instanceof ArcForward) {
-                    Node dest = trNodes.get(arc.getDestination().getId());
+                    final Node dest = trNodes.get(arc.getDestination().getId());
                     Arc newArc = new ArcForward(orig, dest, arc.getLength(),
                             arc.getRoadInformation(), arc.getPoints());
                     dest.addSuccessor(new ArcBackward(newArc));

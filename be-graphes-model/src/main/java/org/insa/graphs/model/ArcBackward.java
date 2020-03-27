@@ -47,7 +47,8 @@ class ArcBackward extends Arc {
 
     @Override
     public List<Point> getPoints() {
-        List<Point> pts = new ArrayList<>(this.originalArc.getPoints());
+        // There does not seem to be a cleaner way to do this using Java 8 streams.
+        final List<Point> pts = new ArrayList<>(this.originalArc.getPoints());
         Collections.reverse(pts);
         return pts;
     }

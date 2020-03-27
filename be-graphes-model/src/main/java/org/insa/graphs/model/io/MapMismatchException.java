@@ -15,12 +15,12 @@ public class MapMismatchException extends IOException {
     private static final long serialVersionUID = 1L;
 
     // Actual and expected map ID.
-    private String actualMapId, expectedMapId;
+    private final String actualMapId, expectedMapId;
 
     /**
      * Create a new MapMismatchException with the given IDs.
      * 
-     * @param actualMapId Actual map ID found when reading the path.
+     * @param actualMapId   Actual map ID found when reading the path.
      * @param expectedMapId Expected map ID from the graph.
      */
     public MapMismatchException(String actualMapId, String expectedMapId) {
