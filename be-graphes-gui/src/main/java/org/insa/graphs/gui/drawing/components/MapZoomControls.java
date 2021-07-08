@@ -61,8 +61,8 @@ public class MapZoomControls {
     private final List<ActionListener> zoomInListeners = new ArrayList<>();
     private final List<ActionListener> zoomOutListeners = new ArrayList<>();
 
-    public MapZoomControls(Component component, final int defaultZoom, final int minZoom,
-            final int maxZoom) throws IOException {
+    public MapZoomControls(Component component, final int defaultZoom,
+            final int minZoom, final int maxZoom) throws IOException {
 
         zoomIn = ImageIO.read(getClass().getResourceAsStream("/zoomIn.png"))
                 .getScaledInstance(DEFAULT_HEIGHT, DEFAULT_HEIGHT, Image.SCALE_SMOOTH);
@@ -76,7 +76,8 @@ public class MapZoomControls {
         component.addMouseMotionListener(new MouseAdapter() {
             @Override
             public void mouseMoved(MouseEvent e) {
-                if (zoomInRect.contains(e.getPoint()) || zoomOutRect.contains(e.getPoint())) {
+                if (zoomInRect.contains(e.getPoint())
+                        || zoomOutRect.contains(e.getPoint())) {
                     component.setCursor(new Cursor(Cursor.HAND_CURSOR));
                 }
                 else {
@@ -90,16 +91,17 @@ public class MapZoomControls {
             public void mouseClicked(MouseEvent e) {
                 if (zoomInRect.contains(e.getPoint()) && currentLevel < maxLevel) {
                     currentLevel += 1;
-                    for (ActionListener al: zoomInListeners) {
-                        al.actionPerformed(
-                                new ActionEvent(this, ZOOM_IN_ACTION_ID, ZOOM_IN_ACTION_NAME));
+                    for (ActionListener al : zoomInListeners) {
+                        al.actionPerformed(new ActionEvent(this, ZOOM_IN_ACTION_ID,
+                                ZOOM_IN_ACTION_NAME));
                     }
                 }
-                else if (zoomOutRect.contains(e.getPoint()) && currentLevel > minLevel) {
+                else if (zoomOutRect.contains(e.getPoint())
+                        && currentLevel > minLevel) {
                     currentLevel -= 1;
-                    for (ActionListener al: zoomOutListeners) {
-                        al.actionPerformed(
-                                new ActionEvent(this, ZOOM_OUT_ACTION_ID, ZOOM_OUT_ACTION_NAME));
+                    for (ActionListener al : zoomOutListeners) {
+                        al.actionPerformed(new ActionEvent(this, ZOOM_OUT_ACTION_ID,
+                                ZOOM_OUT_ACTION_NAME));
                     }
                 }
                 component.repaint();
@@ -109,7 +111,7 @@ public class MapZoomControls {
 
     /**
      * Add a zoom-in listener.
-     * 
+     *
      * @param listener Zoom-in listener to add to this MapZoomControls instance.
      */
     public void addZoomInListener(ActionListener listener) {
@@ -118,7 +120,7 @@ public class MapZoomControls {
 
     /**
      * Add a zoom-out listener.
-     * 
+     *
      * @param listener Zoom-out listener to add to this MapZoomControls instance.
      */
     public void addZoomOutListener(ActionListener listener) {
@@ -134,7 +136,7 @@ public class MapZoomControls {
 
     /**
      * Set the current zoom level without requesting a redraw.
-     * 
+     *
      * @param level Zoom level to set.
      */
     public void setZoomLevel(int level) {
@@ -152,24 +154,23 @@ public class MapZoomControls {
      * @return Width of this "component" when drawn.
      */
     public int getWidth() {
-        return DEFAULT_HEIGHT + 2 + (this.maxLevel - this.minLevel) * DEFAULT_SPACING + 1 + 2
-                + DEFAULT_HEIGHT;
+        return DEFAULT_HEIGHT + 2 + (this.maxLevel - this.minLevel) * DEFAULT_SPACING
+                + 1 + 2 + DEFAULT_HEIGHT;
     }
 
     /**
-     * Check if a point is contained inside an element of this zoom controls, useful
-     * to avoid spurious click listeners.
-     * 
+     * Check if a point is contained inside an element of this zoom controls, useful to
+     * avoid spurious click listeners.
+     *
      * @param point Point to check.
-     * 
-     * @return true if the given point correspond to an element of this zoom
-     *         controls.
+     * @return true if the given point correspond to an element of this zoom controls.
      */
     public boolean contains(Point point) {
         return zoomInRect.contains(point) || zoomOutRect.contains(point);
     }
 
-    protected void draw(Graphics2D g, int xoffset, int yoffset, ImageObserver observer) {
+    protected void draw(Graphics2D g, int xoffset, int yoffset,
+            ImageObserver observer) {
 
         int height = getHeight();
 

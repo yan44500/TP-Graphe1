@@ -8,10 +8,11 @@ import org.insa.graphs.gui.drawing.Drawing;
 import org.insa.graphs.gui.drawing.overlays.PointSetOverlay;
 import org.insa.graphs.model.Node;
 
-public class WeaklyConnectedComponentGraphicObserver implements WeaklyConnectedComponentObserver {
+public class WeaklyConnectedComponentGraphicObserver
+        implements WeaklyConnectedComponentObserver {
 
-    private static final Color[] COLORS = { Color.BLUE, Color.ORANGE, Color.GREEN, Color.YELLOW,
-            Color.RED };
+    private static final Color[] COLORS =
+            { Color.BLUE, Color.ORANGE, Color.GREEN, Color.YELLOW, Color.RED };
 
     // Drawing + Graph drawing
     private PointSetOverlay grPoints;

@@ -13,10 +13,10 @@ public class PlateCarreProjection implements Projection {
     /**
      * Create a new PlateCarreProjection corresponding to the given BoundingBox and
      * maxSize.
-     * 
+     *
      * @param boundingBox Box for this projection.
-     * @param maxSize Maximum size of any side (width / height) of the image to
-     *        which this projection should draw.
+     * @param maxSize Maximum size of any side (width / height) of the image to which
+     *        this projection should draw.
      */
     public PlateCarreProjection(BoundingBox boundingBox, int maxSize) {
         // Find minimum/maximum longitude and latitude.
@@ -25,7 +25,8 @@ public class PlateCarreProjection implements Projection {
         this.minLatitude = boundingBox.getBottomRightPoint().getLatitude();
         this.maxLatitude = boundingBox.getTopLeftPoint().getLatitude();
 
-        float diffLon = maxLongitude - minLongitude, diffLat = maxLatitude - minLatitude;
+        float diffLon = maxLongitude - minLongitude,
+                diffLat = maxLatitude - minLatitude;
 
         this.width = diffLon < diffLat ? (int) (maxSize * diffLon / diffLat) : maxSize;
         this.height = diffLon < diffLat ? maxSize : (int) (maxSize * diffLat / diffLon);

@@ -26,10 +26,11 @@ import org.insa.graphs.gui.drawing.overlays.PathOverlay;
 import org.insa.graphs.model.Graph;
 import org.insa.graphs.model.Path;
 
-public class SolutionPanel extends JPanel implements DrawingChangeListener, GraphChangeListener {
+public class SolutionPanel extends JPanel
+        implements DrawingChangeListener, GraphChangeListener {
 
     /**
-     * 
+     *
      */
     private static final long serialVersionUID = 1L;
 
@@ -44,9 +45,8 @@ public class SolutionPanel extends JPanel implements DrawingChangeListener, Grap
         /**
          * Create a new bundle with the given solution and create a new overlay
          * corresponding to the solution (if the solution is feasible).
-         * 
+         *
          * @param solution Solution for this bundle, must not be null.
-         * 
          */
         public SolutionBundle(AbstractSolution solution, boolean createOverlays) {
             this.solution = solution;
@@ -85,7 +85,6 @@ public class SolutionPanel extends JPanel implements DrawingChangeListener, Grap
 
         /**
          * Re-draw the current overlay (if any) on the new drawing.
-         * 
          */
         public void updateOverlays() {
             if (this.overlays.isEmpty()) {
@@ -102,7 +101,7 @@ public class SolutionPanel extends JPanel implements DrawingChangeListener, Grap
             List<PathOverlay> overlays = new ArrayList<>();
             if (solution.isFeasible()) {
                 Method[] methods = this.solution.getClass().getDeclaredMethods();
-                for (Method method: methods) {
+                for (Method method : methods) {
                     if (method.getReturnType().equals(Path.class)
                             && method.getParameterCount() == 0) {
                         try {
@@ -122,7 +121,7 @@ public class SolutionPanel extends JPanel implements DrawingChangeListener, Grap
 
         /*
          * (non-Javadoc)
-         * 
+         *
          * @see java.lang.Object#toString()
          */
         public String toString() {
@@ -145,7 +144,8 @@ public class SolutionPanel extends JPanel implements DrawingChangeListener, Grap
     public SolutionPanel(Component parent) {
         super();
         setLayout(new BoxLayout(this, BoxLayout.PAGE_AXIS));
-        setBorder(new CompoundBorder(BorderFactory.createMatteBorder(1, 0, 1, 0, Color.LIGHT_GRAY),
+        setBorder(new CompoundBorder(
+                BorderFactory.createMatteBorder(1, 0, 1, 0, Color.LIGHT_GRAY),
                 new EmptyBorder(10, 0, 10, 0)));
 
         solutionSelect = new JComboBox<>();
@@ -167,7 +167,7 @@ public class SolutionPanel extends JPanel implements DrawingChangeListener, Grap
 
             @Override
             public void actionPerformed(ActionEvent e) {
-                for (PathOverlay overlay: currentBundle.getOverlays()) {
+                for (PathOverlay overlay : currentBundle.getOverlays()) {
                     if (overlay.isVisible()) {
                         overlay.setVisible(false);
                         clearButton.setText("Show");
@@ -193,21 +193,23 @@ public class SolutionPanel extends JPanel implements DrawingChangeListener, Grap
             public void actionPerformed(ActionEvent e) {
 
                 if (currentBundle != null) {
-                    for (PathOverlay overlay: currentBundle.getOverlays()) {
+                    for (PathOverlay overlay : currentBundle.getOverlays()) {
                         overlay.setVisible(false);
                     }
                 }
 
-                SolutionBundle bundle = (SolutionBundle) solutionSelect.getSelectedItem();
+                SolutionBundle bundle =
+                        (SolutionBundle) solutionSelect.getSelectedItem();
 
                 if (bundle != null) {
 
                     updateInformationLabel(bundle);
-                    buttonPanel
-                            .setVisible(bundle.getSolution().isFeasible() && bundle.hasOverlays());
-                    clearButton.setText(bundle.getSolution().isFeasible() ? "Hide" : "Show");
+                    buttonPanel.setVisible(
+                            bundle.getSolution().isFeasible() && bundle.hasOverlays());
+                    clearButton.setText(
+                            bundle.getSolution().isFeasible() ? "Hide" : "Show");
 
-                    for (PathOverlay overlay: bundle.getOverlays()) {
+                    for (PathOverlay overlay : bundle.getOverlays()) {
                         overlay.setVisible(true);
                     }
                 }
@@ -224,10 +226,9 @@ public class SolutionPanel extends JPanel implements DrawingChangeListener, Grap
 
     /**
      * Add the given solution to the panel.
-     * 
+     *
      * @param solution the solution to add to the panel
-     * @param createOverlays Whether or not overlay should be created for this
-     *        solution.
+     * @param createOverlays Whether or not overlay should be created for this solution.
      */
     public void addSolution(AbstractSolution solution, boolean createOverlays) {
         SolutionBundle bundle = new SolutionBundle(solution, createOverlays);
@@ -251,9 +252,10 @@ public class SolutionPanel extends JPanel implements DrawingChangeListener, Grap
             solutionSelect.setSelectedItem(currentBundle);
         }
         else {
-            SolutionBundle bundle = (SolutionBundle) this.solutionSelect.getSelectedItem();
+            SolutionBundle bundle =
+                    (SolutionBundle) this.solutionSelect.getSelectedItem();
             if (bundle != null) {
-                for (PathOverlay overlay: bundle.getOverlays()) {
+                for (PathOverlay overlay : bundle.getOverlays()) {
                     overlay.setVisible(false);
                 }
             }
@@ -263,7 +265,7 @@ public class SolutionPanel extends JPanel implements DrawingChangeListener, Grap
     @Override
     public void newGraphLoaded(Graph graph) {
         for (int i = 0; i < this.solutionSelect.getItemCount(); ++i) {
-            for (PathOverlay overlay: this.solutionSelect.getItemAt(i).getOverlays()) {
+            for (PathOverlay overlay : this.solutionSelect.getItemAt(i).getOverlays()) {
                 overlay.delete();
             }
         }

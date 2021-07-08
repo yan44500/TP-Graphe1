@@ -19,14 +19,13 @@ import org.insa.graphs.model.io.GraphReaderObserver;
 /**
  * One-time use GraphReaderObserver that display progress in three different
  * JProgressBar.
- * 
- * @author Mikael
  *
+ * @author Mikael
  */
 public class GraphReaderProgressBar extends JDialog implements GraphReaderObserver {
 
     /**
-     * 
+     *
      */
     private static final long serialVersionUID = -1;
 
@@ -37,7 +36,7 @@ public class GraphReaderProgressBar extends JDialog implements GraphReaderObserv
     private final JProgressBar[] progressBars = new JProgressBar[3];
 
     // Current element read, and modulo.
-    private int[] counters = new int[]{ 0, 0, 0 };
+    private int[] counters = new int[] { 0, 0, 0 };
     private int[] modulos = new int[3];
 
     public GraphReaderProgressBar(JFrame owner) {

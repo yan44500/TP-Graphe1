@@ -3,14 +3,13 @@ package org.insa.graphs.model.io;
 import java.io.IOException;
 
 /**
- * Exception thrown when there is mismatch between the expected map ID and the
- * actual map ID when reading a graph.
- *
+ * Exception thrown when there is mismatch between the expected map ID and the actual
+ * map ID when reading a graph.
  */
 public class MapMismatchException extends IOException {
 
     /**
-     * 
+     *
      */
     private static final long serialVersionUID = 1L;
 
@@ -19,8 +18,8 @@ public class MapMismatchException extends IOException {
 
     /**
      * Create a new MapMismatchException with the given IDs.
-     * 
-     * @param actualMapId   Actual map ID found when reading the path.
+     *
+     * @param actualMapId Actual map ID found when reading the path.
      * @param expectedMapId Expected map ID from the graph.
      */
     public MapMismatchException(String actualMapId, String expectedMapId) {

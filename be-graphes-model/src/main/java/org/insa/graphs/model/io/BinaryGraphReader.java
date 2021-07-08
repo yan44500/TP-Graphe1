@@ -20,7 +20,6 @@ import org.insa.graphs.model.RoadInformation.RoadType;
 
 /**
  * Implementation of {@link GraphReader} to read graph in binary format.
- *
  */
 public class BinaryGraphReader extends BinaryReader implements GraphReader {
 
@@ -36,9 +35,8 @@ public class BinaryGraphReader extends BinaryReader implements GraphReader {
 
     /**
      * Parse the given long value into a new instance of AccessRestrictions.
-     * 
+     *
      * @param access The value to parse.
-     * 
      * @return New instance of access restrictions parsed from the given value.
      */
     protected static AccessRestrictions toAccessInformation(final long access) {
@@ -50,22 +48,25 @@ public class BinaryGraphReader extends BinaryReader implements GraphReader {
         // the order correspond to the 4 bits value (i.e. FORBIDDEN is 0 or PRIVATE is
         // 2) - UKNOWN is not included because value above 6 (FORESTRY) are all
         // considered unknown.
-        final AccessRestriction[] allRestrictions = new AccessRestriction[] {
-                AccessRestriction.FORBIDDEN, AccessRestriction.ALLOWED, AccessRestriction.PRIVATE,
-                AccessRestriction.DESTINATION, AccessRestriction.DELIVERY,
-                AccessRestriction.CUSTOMERS, AccessRestriction.FORESTRY };
+        final AccessRestriction[] allRestrictions =
+                new AccessRestriction[] { AccessRestriction.FORBIDDEN,
+                        AccessRestriction.ALLOWED, AccessRestriction.PRIVATE,
+                        AccessRestriction.DESTINATION, AccessRestriction.DELIVERY,
+                        AccessRestriction.CUSTOMERS, AccessRestriction.FORESTRY };
 
         // The order of values inside this array is VERY IMPORTANT: The order is such
         // that each 4-bits group of the long value is processed in the correct order,
         // i.e. FOOT is processed first (4 lowest bits), and so on.
-        final AccessMode[] allModes = new AccessMode[] { AccessMode.FOOT, null, AccessMode.BICYCLE,
-                AccessMode.SMALL_MOTORCYCLE, AccessMode.AGRICULTURAL, AccessMode.MOTORCYCLE,
-                AccessMode.MOTORCAR, AccessMode.HEAVY_GOODS, null, AccessMode.PUBLIC_TRANSPORT };
+        final AccessMode[] allModes = new AccessMode[] { AccessMode.FOOT, null,
+                AccessMode.BICYCLE, AccessMode.SMALL_MOTORCYCLE,
+                AccessMode.AGRICULTURAL, AccessMode.MOTORCYCLE, AccessMode.MOTORCAR,
+                AccessMode.HEAVY_GOODS, null, AccessMode.PUBLIC_TRANSPORT };
 
         // fill maps...
-        final EnumMap<AccessMode, AccessRestriction> restrictions = new EnumMap<>(AccessMode.class);
+        final EnumMap<AccessMode, AccessRestriction> restrictions =
+                new EnumMap<>(AccessMode.class);
         long copyAccess = access;
-        for (AccessMode mode: allModes) {
+        for (AccessMode mode : allModes) {
             if (mode == null) {
                 continue; // filling cells
             }
@@ -84,58 +85,56 @@ public class BinaryGraphReader extends BinaryReader implements GraphReader {
 
     /**
      * Convert a character to its corresponding road type.
-     * 
+     *
      * @param ch Character to convert.
-     * 
      * @return Road type corresponding to the given character.
-     * 
      */
     protected static RoadType toRoadType(char ch) {
         switch (ch) {
-        case 'a':
-            return RoadType.MOTORWAY;
-        case 'b':
-            return RoadType.TRUNK;
-        case 'c':
-            return RoadType.PRIMARY;
-        case 'd':
-            return RoadType.SECONDARY;
-        case 'e':
-            return RoadType.MOTORWAY_LINK;
-        case 'f':
-            return RoadType.TRUNK_LINK;
-        case 'g':
-            return RoadType.PRIMARY_LINK;
-        case 'h':
-            return RoadType.SECONDARY_LINK;
-        case 'i':
-            return RoadType.TERTIARY;
-        case 'j':
-            return RoadType.RESIDENTIAL;
-        case 'k':
-        case 'l':
-            return RoadType.UNCLASSIFIED;
-        case 'm':
-            return RoadType.LIVING_STREET;
-        case 'n':
-            return RoadType.SERVICE;
-        case 'o':
-            return RoadType.ROUNDABOUT;
-        case 'p':
-            return RoadType.PEDESTRIAN;
-        case 'r':
-            return RoadType.CYCLEWAY;
-        case 's':
-            return RoadType.TRACK;
-        case 'z':
-            return RoadType.COASTLINE;
+            case 'a':
+                return RoadType.MOTORWAY;
+            case 'b':
+                return RoadType.TRUNK;
+            case 'c':
+                return RoadType.PRIMARY;
+            case 'd':
+                return RoadType.SECONDARY;
+            case 'e':
+                return RoadType.MOTORWAY_LINK;
+            case 'f':
+                return RoadType.TRUNK_LINK;
+            case 'g':
+                return RoadType.PRIMARY_LINK;
+            case 'h':
+                return RoadType.SECONDARY_LINK;
+            case 'i':
+                return RoadType.TERTIARY;
+            case 'j':
+                return RoadType.RESIDENTIAL;
+            case 'k':
+            case 'l':
+                return RoadType.UNCLASSIFIED;
+            case 'm':
+                return RoadType.LIVING_STREET;
+            case 'n':
+                return RoadType.SERVICE;
+            case 'o':
+                return RoadType.ROUNDABOUT;
+            case 'p':
+                return RoadType.PEDESTRIAN;
+            case 'r':
+                return RoadType.CYCLEWAY;
+            case 's':
+                return RoadType.TRACK;
+            case 'z':
+                return RoadType.COASTLINE;
         }
         return RoadType.UNCLASSIFIED;
     }
 
     /**
      * Create a new BinaryGraphReader that read from the given input stream.
-     * 
+     *
      * @param dis Input stream to read from.
      */
     public BinaryGraphReader(DataInputStream dis) {
@@ -181,8 +180,10 @@ public class BinaryGraphReader extends BinaryReader implements GraphReader {
         final ArrayList<Node> nodes = new ArrayList<Node>(nbNodes);
 
         // Read nodes.
-        float minLongitude = Float.POSITIVE_INFINITY, minLatitude = Float.POSITIVE_INFINITY,
-                maxLongitude = Float.NEGATIVE_INFINITY, maxLatitude = Float.NEGATIVE_INFINITY;
+        float minLongitude = Float.POSITIVE_INFINITY,
+                minLatitude = Float.POSITIVE_INFINITY,
+                maxLongitude = Float.NEGATIVE_INFINITY,
+                maxLatitude = Float.NEGATIVE_INFINITY;
         observers.forEach((observer) -> observer.notifyStartReadingNodes(nbNodes));
         for (int node = 0; node < nbNodes; ++node) {
             // Read longitude / latitude.
@@ -230,7 +231,8 @@ public class BinaryGraphReader extends BinaryReader implements GraphReader {
         float maxLength = 0;
         final int copyNbTotalSuccesors = nbTotalSuccessors; // Stupid Java...
         int nbOneWayRoad = 0;
-        observers.forEach((observer) -> observer.notifyStartReadingArcs(copyNbTotalSuccesors));
+        observers.forEach(
+                (observer) -> observer.notifyStartReadingArcs(copyNbTotalSuccesors));
         for (int node = 0; node < nbNodes; ++node) {
             for (int succ = 0; succ < nbSuccessors[node]; ++succ) {
 
@@ -250,8 +252,9 @@ public class BinaryGraphReader extends BinaryReader implements GraphReader {
                 }
                 maxLength = Math.max(length, maxLength);
 
-                length = Math.max(length, (float) Point.distance(nodes.get(node).getPoint(),
-                        nodes.get(destNode).getPoint()));
+                length = Math.max(length,
+                        (float) Point.distance(nodes.get(node).getPoint(),
+                                nodes.get(destNode).getPoint()));
 
                 // Number of segments.
                 final int nbSegments = dis.readUnsignedShort();
@@ -294,14 +297,14 @@ public class BinaryGraphReader extends BinaryReader implements GraphReader {
                 new GraphStatistics(
                         new BoundingBox(new Point(minLongitude, maxLatitude),
                                 new Point(maxLongitude, minLatitude)),
-                        nbOneWayRoad, nbTotalSuccessors - nbOneWayRoad, maxSpeed, maxLength));
+                        nbOneWayRoad, nbTotalSuccessors - nbOneWayRoad, maxSpeed,
+                        maxLength));
     }
 
     /**
      * Read the next road information from the stream.
-     * 
+     *
      * @return The next RoadInformation in the stream.
-     * 
      * @throws IOException if an error occurs while reading from the stream.
      */
     private RoadInformation readRoadInformation() throws IOException {
@@ -315,8 +318,8 @@ public class BinaryGraphReader extends BinaryReader implements GraphReader {
             // TODO: Try to create something...
             dis.readUnsignedShort();
         }
-        return new RoadInformation(toRoadType(type), access, (x & 0x80) > 0, (x & 0x7F) * 5,
-                dis.readUTF());
+        return new RoadInformation(toRoadType(type), access, (x & 0x80) > 0,
+                (x & 0x7F) * 5, dis.readUTF());
     }
 
 }

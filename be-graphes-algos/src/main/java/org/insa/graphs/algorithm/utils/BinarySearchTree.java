@@ -17,7 +17,7 @@ public class BinarySearchTree<E extends Comparable<E>> implements PriorityQueue<
 
     /**
      * Create a copy of the given binary search tree.
-     * 
+     *
      * @param bst Binary search tree to copy.
      */
     public BinarySearchTree(BinarySearchTree<E> bst) {

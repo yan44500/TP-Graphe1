@@ -75,17 +75,17 @@ import org.insa.graphs.model.io.MapMismatchException;
 public class MainWindow extends JFrame {
 
     /**
-     * 
+     *
      */
     private static final long serialVersionUID = 1L;
 
     /**
-     * 
+     *
      */
     private static final String WINDOW_TITLE = "BE Graphes INSA";
 
     /**
-     * 
+     *
      */
     private static final int THREAD_TIMER_DELAY = 1000; // in milliseconds
 
@@ -162,7 +162,8 @@ public class MainWindow extends JFrame {
             @Override
             public void actionPerformed(ActionEvent e) {
                 StartActionEvent evt = (StartActionEvent) e;
-                WeaklyConnectedComponentsData data = new WeaklyConnectedComponentsData(graph);
+                WeaklyConnectedComponentsData data =
+                        new WeaklyConnectedComponentsData(graph);
 
                 WeaklyConnectedComponentsAlgorithm wccAlgorithm = null;
                 try {
@@ -181,10 +182,12 @@ public class MainWindow extends JFrame {
                 wccPanel.setEnabled(false);
 
                 if (evt.isGraphicVisualizationEnabled()) {
-                    wccAlgorithm.addObserver(new WeaklyConnectedComponentGraphicObserver(drawing));
+                    wccAlgorithm.addObserver(
+                            new WeaklyConnectedComponentGraphicObserver(drawing));
                 }
                 if (evt.isTextualVisualizationEnabled()) {
-                    wccAlgorithm.addObserver(new WeaklyConnectedComponentTextObserver(printStream));
+                    wccAlgorithm.addObserver(
+                            new WeaklyConnectedComponentTextObserver(printStream));
                 }
 
                 // We love Java...
@@ -207,8 +210,9 @@ public class MainWindow extends JFrame {
             @Override
             public void actionPerformed(ActionEvent e) {
                 StartActionEvent evt = (StartActionEvent) e;
-                ShortestPathData data = new ShortestPathData(graph, evt.getNodes().get(0),
-                        evt.getNodes().get(1), evt.getArcFilter());
+                ShortestPathData data =
+                        new ShortestPathData(graph, evt.getNodes().get(0),
+                                evt.getNodes().get(1), evt.getArcFilter());
 
                 ShortestPathAlgorithm spAlgorithm = null;
                 try {
@@ -254,12 +258,15 @@ public class MainWindow extends JFrame {
             }
         });
 
-        cpPanel = new AlgorithmPanel(this, CarPoolingAlgorithm.class, "Car-Pooling", new String[] {
-                "Origin Car", "Origin Pedestrian", "Destination Car", "Destination Pedestrian" },
+        cpPanel = new AlgorithmPanel(this, CarPoolingAlgorithm.class, "Car-Pooling",
+                new String[] { "Origin Car", "Origin Pedestrian", "Destination Car",
+                        "Destination Pedestrian" },
                 true);
 
-        psPanel = new AlgorithmPanel(this, PackageSwitchAlgorithm.class, "Car-Pooling",
-                new String[] { "Oribin A", "Origin B", "Destination A", "Destination B" }, true);
+        psPanel = new AlgorithmPanel(
+                this, PackageSwitchAlgorithm.class, "Car-Pooling", new String[] {
+                        "Oribin A", "Origin B", "Destination A", "Destination B" },
+                true);
 
         // add algorithm panels
         algoPanels.add(wccPanel);
@@ -271,7 +278,7 @@ public class MainWindow extends JFrame {
 
         // Add click listeners to both drawing.
 
-        for (AlgorithmPanel panel: algoPanels) {
+        for (AlgorithmPanel panel : algoPanels) {
             this.basicDrawing.addDrawingClickListener(panel.nodesInputPanel);
             this.mapViewDrawing.addDrawingClickListener(panel.nodesInputPanel);
             this.graphChangeListeneres.add(panel.nodesInputPanel);
@@ -294,10 +301,12 @@ public class MainWindow extends JFrame {
             @Override
             public void actionPerformed(ActionEvent e) {
                 JFileChooser chooser = FileUtils.createFileChooser(FolderType.Map);
-                if (chooser.showOpenDialog(MainWindow.this) == JFileChooser.APPROVE_OPTION) {
+                if (chooser.showOpenDialog(
+                        MainWindow.this) == JFileChooser.APPROVE_OPTION) {
                     graphFilePath = chooser.getSelectedFile().getAbsolutePath();
 
-                    // Note: Don't use a try-resources block since loadGraph is asynchronous.
+                    // Note: Don't use a try-resources block since loadGraph is
+                    // asynchronous.
                     final DataInputStream stream;
                     try {
                         stream = new DataInputStream(new BufferedInputStream(
@@ -329,8 +338,8 @@ public class MainWindow extends JFrame {
         addWindowListener(new WindowAdapter() {
             public void windowClosing(WindowEvent e) {
                 int confirmed = JOptionPane.showConfirmDialog(MainWindow.this,
-                        "Are you sure you want to close the application?", "Exit Confirmation",
-                        JOptionPane.YES_NO_OPTION);
+                        "Are you sure you want to close the application?",
+                        "Exit Confirmation", JOptionPane.YES_NO_OPTION);
 
                 if (confirmed == JOptionPane.YES_OPTION) {
                     dispose();
@@ -360,7 +369,7 @@ public class MainWindow extends JFrame {
         rightComponent.add(pathPanel, c);
 
         c.gridy = 1;
-        for (AlgorithmPanel panel: algoPanels) {
+        for (AlgorithmPanel panel : algoPanels) {
             panel.setVisible(false);
             rightComponent.add(panel, c);
         }
@@ -428,19 +437,19 @@ public class MainWindow extends JFrame {
      * Notify all listeners that a new graph has been loaded.
      */
     private void notifyNewGraphLoaded() {
-        for (GraphChangeListener listener: graphChangeListeneres) {
+        for (GraphChangeListener listener : graphChangeListeneres) {
             listener.newGraphLoaded(graph);
         }
     }
 
     /**
      * Notify all listeners that a new drawing has been set up.
-     * 
+     *
      * @param oldDrawing
      * @param newDrawing
      */
     private void notifyDrawingLoaded(Drawing oldDrawing, Drawing newDrawing) {
-        for (DrawingChangeListener listener: drawingChangeListeners) {
+        for (DrawingChangeListener listener : drawingChangeListeners) {
             listener.onDrawingLoaded(oldDrawing, newDrawing);
         }
     }
@@ -449,7 +458,7 @@ public class MainWindow extends JFrame {
      * Notify all listeners that a redraw request is emitted.
      */
     private void notifyRedrawRequest() {
-        for (DrawingChangeListener listener: drawingChangeListeners) {
+        for (DrawingChangeListener listener : drawingChangeListeners) {
             listener.onRedrawRequest();
         }
     }
@@ -478,8 +487,9 @@ public class MainWindow extends JFrame {
         // We need to draw MapView, we have to check if the file exists.
         File mfile = null;
         if (isMapView) {
-            String mfpath = graphFilePath.substring(0, graphFilePath.lastIndexOf(".map"))
-                    + ".mapfg";
+            String mfpath =
+                    graphFilePath.substring(0, graphFilePath.lastIndexOf(".map"))
+                            + ".mapfg";
             mfile = new File(mfpath);
             if (!mfile.exists()) {
                 if (JOptionPane.showConfirmDialog(this,
@@ -566,7 +576,7 @@ public class MainWindow extends JFrame {
     }
 
     /**
-     * 
+     *
      */
     private void drawGraph() {
         drawGraph(null, this.currentPalette);
@@ -576,7 +586,8 @@ public class MainWindow extends JFrame {
         launchThread(new Runnable() {
             @Override
             public void run() {
-                GraphReaderProgressBar progressBar = new GraphReaderProgressBar(MainWindow.this);
+                GraphReaderProgressBar progressBar =
+                        new GraphReaderProgressBar(MainWindow.this);
                 progressBar.setLocationRelativeTo(mainPanel.getLeftComponent());
                 reader.addObserver(progressBar);
                 try {
@@ -601,19 +612,20 @@ public class MainWindow extends JFrame {
 
                 String info = graph.getMapId();
                 if (graph.getMapName() != null && !graph.getMapName().isEmpty()) {
-                    // The \u200e character is the left-to-right mark, we need to avoid issue with
+                    // The \u200e character is the left-to-right mark, we need to avoid
+                    // issue with
                     // name that are right-to-left (e.g. arabic names).
                     info += " - " + graph.getMapName() + "\u200e";
                 }
-                info += ", " + graph.size() + " nodes, " + graph.getGraphInformation().getArcCount()
-                        + " arcs.";
+                info += ", " + graph.size() + " nodes, "
+                        + graph.getGraphInformation().getArcCount() + " arcs.";
                 graphInfoPanel.setText(info);
 
                 drawGraph();
 
                 notifyNewGraphLoaded();
 
-                for (JMenuItem item: graphLockItems) {
+                for (JMenuItem item : graphLockItems) {
                     item.setEnabled(true);
                 }
             }
@@ -622,12 +634,12 @@ public class MainWindow extends JFrame {
 
     /**
      * Show and enable the given AlgorithmPanel (and hide all others).
-     * 
+     *
      * @param algorithmPanel
      */
     private void enableAlgorithmPanel(AlgorithmPanel algorithmPanel) {
         int dividerLocation = mainPanel.getDividerLocation();
-        for (AlgorithmPanel panel: algoPanels) {
+        for (AlgorithmPanel panel : algoPanels) {
             panel.setVisible(panel == algorithmPanel);
         }
         mainPanel.setDividerLocation(dividerLocation);
@@ -637,20 +649,25 @@ public class MainWindow extends JFrame {
 
         // Open Map item...
         JMenuItem openMapItem = new JMenuItem("Open Map... ", KeyEvent.VK_O);
-        openMapItem.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_O, ActionEvent.ALT_MASK));
+        openMapItem.setAccelerator(
+                KeyStroke.getKeyStroke(KeyEvent.VK_O, ActionEvent.ALT_MASK));
         openMapItem.addActionListener(baf.createBlockingAction(openMapActionListener));
 
         // Open Path item...
         JMenuItem openPathItem = new JMenuItem("Open Path... ", KeyEvent.VK_P);
-        openPathItem.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_P, ActionEvent.ALT_MASK));
+        openPathItem.setAccelerator(
+                KeyStroke.getKeyStroke(KeyEvent.VK_P, ActionEvent.ALT_MASK));
         openPathItem.addActionListener(baf.createBlockingAction(new ActionListener() {
 
             @Override
             public void actionPerformed(ActionEvent e) {
-                JFileChooser chooser = FileUtils.createFileChooser(FolderType.PathInput);
-                if (chooser.showOpenDialog(MainWindow.this) == JFileChooser.APPROVE_OPTION) {
-                    try (BinaryPathReader reader = new BinaryPathReader(new DataInputStream(new BufferedInputStream(
-                            new FileInputStream(chooser.getSelectedFile()))))){
+                JFileChooser chooser =
+                        FileUtils.createFileChooser(FolderType.PathInput);
+                if (chooser.showOpenDialog(
+                        MainWindow.this) == JFileChooser.APPROVE_OPTION) {
+                    try (BinaryPathReader reader = new BinaryPathReader(
+                            new DataInputStream(new BufferedInputStream(
+                                    new FileInputStream(chooser.getSelectedFile()))))) {
                         Path path = reader.readPath(graph);
                         pathPanel.addPath(path);
                     }
@@ -673,7 +690,8 @@ public class MainWindow extends JFrame {
 
         // Close item
         JMenuItem closeItem = new JMenuItem("Quit", KeyEvent.VK_Q);
-        closeItem.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_Q, ActionEvent.ALT_MASK));
+        closeItem.setAccelerator(
+                KeyStroke.getKeyStroke(KeyEvent.VK_Q, ActionEvent.ALT_MASK));
         closeItem.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
@@ -691,7 +709,8 @@ public class MainWindow extends JFrame {
 
         // Second menu
         JMenuItem drawGraphItem = new JMenuItem("Redraw", KeyEvent.VK_R);
-        drawGraphItem.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_R, ActionEvent.ALT_MASK));
+        drawGraphItem.setAccelerator(
+                KeyStroke.getKeyStroke(KeyEvent.VK_R, ActionEvent.ALT_MASK));
         drawGraphItem.addActionListener(baf.createBlockingAction(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
@@ -700,23 +719,26 @@ public class MainWindow extends JFrame {
         }));
         graphLockItems.add(drawGraphItem);
         JMenuItem drawGraphBWItem = new JMenuItem("Redraw (B&W)", KeyEvent.VK_B);
-        drawGraphBWItem.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_B, ActionEvent.ALT_MASK));
-        drawGraphBWItem.addActionListener(baf.createBlockingAction(new ActionListener() {
-            @Override
-            public void actionPerformed(ActionEvent e) {
-                drawGraph(BasicDrawing.class, blackAndWhitePalette);
-            }
-        }));
+        drawGraphBWItem.setAccelerator(
+                KeyStroke.getKeyStroke(KeyEvent.VK_B, ActionEvent.ALT_MASK));
+        drawGraphBWItem
+                .addActionListener(baf.createBlockingAction(new ActionListener() {
+                    @Override
+                    public void actionPerformed(ActionEvent e) {
+                        drawGraph(BasicDrawing.class, blackAndWhitePalette);
+                    }
+                }));
         graphLockItems.add(drawGraphBWItem);
         JMenuItem drawGraphMapsforgeItem = new JMenuItem("Redraw (Map)", KeyEvent.VK_M);
+        drawGraphMapsforgeItem.setAccelerator(
+                KeyStroke.getKeyStroke(KeyEvent.VK_M, ActionEvent.ALT_MASK));
         drawGraphMapsforgeItem
-                .setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_M, ActionEvent.ALT_MASK));
-        drawGraphMapsforgeItem.addActionListener(baf.createBlockingAction(new ActionListener() {
-            @Override
-            public void actionPerformed(ActionEvent e) {
-                drawGraph(MapViewDrawing.class);
-            }
-        }));
+                .addActionListener(baf.createBlockingAction(new ActionListener() {
+                    @Override
+                    public void actionPerformed(ActionEvent e) {
+                        drawGraph(MapViewDrawing.class);
+                    }
+                }));
         graphLockItems.add(drawGraphMapsforgeItem);
 
         JMenu graphMenu = new JMenu("Graph");
@@ -782,7 +804,7 @@ public class MainWindow extends JFrame {
         menuBar.add(graphMenu);
         menuBar.add(algoMenu);
 
-        for (JMenuItem item: graphLockItems) {
+        for (JMenuItem item : graphLockItems) {
             item.setEnabled(false);
         }
 
@@ -792,9 +814,9 @@ public class MainWindow extends JFrame {
     private JPanel createStatusBar() {
         // create the status bar panel and shove it down the bottom of the frame
         JPanel statusPanel = new JPanel();
-        statusPanel.setBorder(
-                new CompoundBorder(BorderFactory.createMatteBorder(1, 0, 0, 0, Color.GRAY),
-                        new EmptyBorder(0, 15, 0, 15)));
+        statusPanel.setBorder(new CompoundBorder(
+                BorderFactory.createMatteBorder(1, 0, 0, 0, Color.GRAY),
+                new EmptyBorder(0, 15, 0, 15)));
         statusPanel.setPreferredSize(new Dimension(getWidth(), 38));
         statusPanel.setLayout(new BorderLayout());
 

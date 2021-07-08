@@ -14,21 +14,19 @@ public class PaintUtils {
 
     /**
      * Convert the given AWT color to a mapsforge compatible color.
-     * 
+     *
      * @param color AWT color to convert.
-     * 
      * @return Integer value representing a corresponding mapsforge color.
      */
     public static int convertColor(Color color) {
-        return GRAPHIC_FACTORY.createColor(color.getAlpha(), color.getRed(), color.getGreen(),
-                color.getBlue());
+        return GRAPHIC_FACTORY.createColor(color.getAlpha(), color.getRed(),
+                color.getGreen(), color.getBlue());
     }
 
     /**
      * Convert the given mapsforge color to an AWT Color.
-     * 
+     *
      * @param color Integer value representing a mapsforge color.
-     * 
      * @return AWT color corresponding to the given value.
      */
     public static Color convertColor(int color) {
@@ -37,12 +35,11 @@ public class PaintUtils {
 
     /**
      * Compute an updated value for the given width at the given zoom level. This
-     * function can be used to automatically scale {@link Polyline} or
-     * {@link Marker} when zooming (which is not done by default in Mapsforge).
-     * 
+     * function can be used to automatically scale {@link Polyline} or {@link Marker}
+     * when zooming (which is not done by default in Mapsforge).
+     *
      * @param width Original width to convert.
      * @param zoomLevel Zoom level for which the width should be computed.
-     * 
      * @return Actual width at the given zoom level.
      */
     public static float getStrokeWidth(int width, byte zoomLevel) {

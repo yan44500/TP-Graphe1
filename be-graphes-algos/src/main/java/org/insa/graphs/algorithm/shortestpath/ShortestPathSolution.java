@@ -11,9 +11,8 @@ public class ShortestPathSolution extends AbstractSolution {
     private final Path path;
 
     /**
-     * Create a new infeasible shortest-path solution for the given input and
-     * status.
-     * 
+     * Create a new infeasible shortest-path solution for the given input and status.
+     *
      * @param data Original input data for this solution.
      * @param status Status of the solution (UNKNOWN / INFEASIBLE).
      */
@@ -24,7 +23,7 @@ public class ShortestPathSolution extends AbstractSolution {
 
     /**
      * Create a new shortest-path solution.
-     * 
+     *
      * @param data Original input data for this solution.
      * @param status Status of the solution (FEASIBLE / OPTIMAL).
      * @param path Path corresponding to the solution.
@@ -51,15 +50,17 @@ public class ShortestPathSolution extends AbstractSolution {
         String info = null;
         if (!isFeasible()) {
             info = String.format("No path found from node #%d to node #%d",
-                    getInputData().getOrigin().getId(), getInputData().getDestination().getId());
+                    getInputData().getOrigin().getId(),
+                    getInputData().getDestination().getId());
         }
         else {
             double cost = 0;
-            for (Arc arc: getPath().getArcs()) {
+            for (Arc arc : getPath().getArcs()) {
                 cost += getInputData().getCost(arc);
             }
             info = String.format("Found a path from node #%d to node #%d",
-                    getInputData().getOrigin().getId(), getInputData().getDestination().getId());
+                    getInputData().getOrigin().getId(),
+                    getInputData().getDestination().getId());
             if (getInputData().getMode() == Mode.LENGTH) {
                 info = String.format("%s, %.4f kilometers", info, cost / 1000.0);
             }

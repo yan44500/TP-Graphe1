@@ -3,16 +3,14 @@ package org.insa.graphs.algorithm;
 import java.time.Duration;
 
 /**
- * Base class for solution classes returned by the algorithm. This class
- * contains the basic information that any solution should have: status of the
- * solution (unknown, infeasible, etc.), solving time and the original input
- * data.
+ * Base class for solution classes returned by the algorithm. This class contains the
+ * basic information that any solution should have: status of the solution (unknown,
+ * infeasible, etc.), solving time and the original input data.
  */
 public abstract class AbstractSolution {
 
     /**
      * Possible status for a solution.
-     *
      */
     public enum Status {
         UNKNOWN, INFEASIBLE, FEASIBLE, OPTIMAL,
@@ -29,7 +27,7 @@ public abstract class AbstractSolution {
 
     /**
      * Create a new abstract solution with unknown status.
-     * 
+     *
      * @param data
      */
     protected AbstractSolution(AbstractInputData data) {
@@ -39,7 +37,6 @@ public abstract class AbstractSolution {
     }
 
     /**
-     * 
      * @param data
      * @param status
      */
@@ -71,7 +68,7 @@ public abstract class AbstractSolution {
 
     /**
      * Set the solving time of this solution.
-     * 
+     *
      * @param solvingTime Solving time for the solution.
      */
     protected void setSolvingTime(Duration solvingTime) {

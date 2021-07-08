@@ -34,14 +34,14 @@ import org.insa.graphs.model.Node;
 public class AlgorithmPanel extends JPanel implements DrawingChangeListener {
 
     /**
-     * 
+     *
      */
     private static final long serialVersionUID = 1L;
 
     public class StartActionEvent extends ActionEvent {
 
         /**
-         * 
+         *
          */
         private static final long serialVersionUID = 4090710269781229078L;
 
@@ -57,8 +57,8 @@ public class AlgorithmPanel extends JPanel implements DrawingChangeListener {
         private final boolean graphicVisualization;
         private final boolean textualVisualization;
 
-        public StartActionEvent(Class<? extends AbstractAlgorithm<?>> algoClass, List<Node> nodes,
-                ArcInspector arcFilter, boolean graphicVisualization,
+        public StartActionEvent(Class<? extends AbstractAlgorithm<?>> algoClass,
+                List<Node> nodes, ArcInspector arcFilter, boolean graphicVisualization,
                 boolean textualVisualization) {
             super(AlgorithmPanel.this, START_EVENT_ID, START_EVENT_COMMAND);
             this.nodes = nodes;
@@ -124,19 +124,18 @@ public class AlgorithmPanel extends JPanel implements DrawingChangeListener {
 
     /**
      * Create a new AlgorithmPanel with the given parameters.
-     * 
-     * @param parent Parent component for this panel. Only use for centering
-     *        dialogs.
+     *
+     * @param parent Parent component for this panel. Only use for centering dialogs.
      * @param baseAlgorithm Base algorithm for this algorithm panel.
      * @param title Title of the panel.
      * @param nodeNames Names of the input nodes.
-     * @param enableArcFilterSelection <code>true</code> to enable
-     *        {@link ArcInspector} selection.
-     * 
+     * @param enableArcFilterSelection <code>true</code> to enable {@link ArcInspector}
+     *        selection.
      * @see ArcInspectorFactory
      */
-    public AlgorithmPanel(Component parent, Class<? extends AbstractAlgorithm<?>> baseAlgorithm,
-            String title, String[] nodeNames, boolean enableArcFilterSelection) {
+    public AlgorithmPanel(Component parent,
+            Class<? extends AbstractAlgorithm<?>> baseAlgorithm, String title,
+            String[] nodeNames, boolean enableArcFilterSelection) {
         super();
         setLayout(new BoxLayout(this, BoxLayout.PAGE_AXIS));
 
@@ -217,7 +216,7 @@ public class AlgorithmPanel extends JPanel implements DrawingChangeListener {
         startAlgoButton.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
-                for (ActionListener lis: startActionListeners) {
+                for (ActionListener lis : startActionListeners) {
                     lis.actionPerformed(new StartActionEvent(
                             AlgorithmFactory.getAlgorithmClass(baseAlgorithm,
                                     (String) algoSelect.getSelectedItem()),
@@ -278,9 +277,8 @@ public class AlgorithmPanel extends JPanel implements DrawingChangeListener {
 
     /**
      * Create the title JLabel for this panel.
-     * 
+     *
      * @param title Title for the label.
-     * 
      * @return A new JLabel containing the given title with proper font.
      */
     protected JLabel createTitleLabel(String title) {
@@ -296,18 +294,15 @@ public class AlgorithmPanel extends JPanel implements DrawingChangeListener {
 
     /**
      * Create the combo box for the algorithm selection.
-     * 
-     * @param baseAlgorithm Base algorithm for which the select box should be
-     *        created.
-     * 
+     *
+     * @param baseAlgorithm Base algorithm for which the select box should be created.
      * @return A new JComboBox containing algorithms for the given base algorithm.
-     * 
      * @see AlgorithmFactory
      */
     protected JComboBox<String> createAlgoritmSelectComboBox(
             Class<? extends AbstractAlgorithm<?>> baseAlgorithm) {
-        JComboBox<String> algoSelect = new JComboBox<>(
-                AlgorithmFactory.getAlgorithmNames(baseAlgorithm).toArray(new String[0]));
+        JComboBox<String> algoSelect = new JComboBox<>(AlgorithmFactory
+                .getAlgorithmNames(baseAlgorithm).toArray(new String[0]));
         algoSelect.setBackground(Color.WHITE);
         algoSelect.setAlignmentX(Component.LEFT_ALIGNMENT);
         return algoSelect;
@@ -316,9 +311,8 @@ public class AlgorithmPanel extends JPanel implements DrawingChangeListener {
 
     /**
      * Create a node input panel with the given node input names.
-     * 
+     *
      * @param nodeNames Field names for the inputs to create.
-     * 
      * @return A new NodesInputPanel containing inputs for the given names.
      */
     protected NodesInputPanel createNodesInputPanel(String[] nodeNames) {
@@ -332,17 +326,15 @@ public class AlgorithmPanel extends JPanel implements DrawingChangeListener {
     }
 
     /**
-     * Check if the given list of nodes does not contain any <code>null</code>
-     * value.
-     * 
+     * Check if the given list of nodes does not contain any <code>null</code> value.
+     *
      * @param nodes List of {@link Node} to check.
-     * 
      * @return <code>true</code> if the list does not contain any <code>null</code>
      *         value, <code>false</code> otherwise.
      */
     protected boolean allNotNull(List<Node> nodes) {
         boolean allNotNull = true;
-        for (Node node: nodes) {
+        for (Node node : nodes) {
             allNotNull = allNotNull && node != null;
         }
         return allNotNull;
@@ -353,7 +345,7 @@ public class AlgorithmPanel extends JPanel implements DrawingChangeListener {
         super.setEnabled(enabled);
         nodesInputPanel.setEnabled(enabled);
         solutionPanel.setEnabled(enabled);
-        for (JComponent component: components) {
+        for (JComponent component : components) {
             component.setEnabled(enabled);
         }
         graphicObserverCheckbox.setEnabled(enabled);
@@ -363,7 +355,7 @@ public class AlgorithmPanel extends JPanel implements DrawingChangeListener {
 
     /**
      * Add a new start action listener to this class.
-     * 
+     *
      * @param listener Listener to add.
      */
     public void addStartActionListener(ActionListener listener) {
@@ -371,11 +363,9 @@ public class AlgorithmPanel extends JPanel implements DrawingChangeListener {
     }
 
     @Override
-    public void onDrawingLoaded(Drawing oldDrawing, Drawing newDrawing) {
-    }
+    public void onDrawingLoaded(Drawing oldDrawing, Drawing newDrawing) {}
 
     @Override
-    public void onRedrawRequest() {
-    }
+    public void onRedrawRequest() {}
 
 }

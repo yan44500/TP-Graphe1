@@ -8,12 +8,10 @@ import java.util.List;
  * <p>
  * Main graph class.
  * </p>
- * 
  * <p>
- * This class acts as a object-oriented <b>adjacency list</b> for a graph, i.e.,
- * it holds a list of nodes and each node holds a list of its successors.
+ * This class acts as a object-oriented <b>adjacency list</b> for a graph, i.e., it
+ * holds a list of nodes and each node holds a list of its successors.
  * </p>
- *
  */
 public final class Graph {
 
@@ -31,13 +29,14 @@ public final class Graph {
 
     /**
      * Create a new graph with the given ID, name, nodes and information.
-     * 
-     * @param mapId           ID of the map corresponding to this graph.
-     * @param mapName         Name of the map corresponding to this graph.
-     * @param nodes           List of nodes for this graph.
+     *
+     * @param mapId ID of the map corresponding to this graph.
+     * @param mapName Name of the map corresponding to this graph.
+     * @param nodes List of nodes for this graph.
      * @param graphStatistics Information for this graph.
      */
-    public Graph(String mapId, String mapName, List<Node> nodes, GraphStatistics graphStatistics) {
+    public Graph(String mapId, String mapName, List<Node> nodes,
+            GraphStatistics graphStatistics) {
         this.mapId = mapId;
         this.mapName = mapName;
         this.nodes = Collections.unmodifiableList(nodes);
@@ -52,12 +51,9 @@ public final class Graph {
     }
 
     /**
-     * Fetch the node with the given ID.
-     * 
-     * Complexity: O(1).
-     * 
+     * Fetch the node with the given ID. Complexity: O(1).
+     *
      * @param id ID of the node to fetch.
-     * 
      * @return Node with the given ID.
      */
     public Node get(int id) {
@@ -73,7 +69,6 @@ public final class Graph {
 
     /**
      * @return List of nodes in this graph (unmodifiable).
-     * 
      * @see Collections#unmodifiableList(List)
      */
     public List<Node> getNodes() {
@@ -99,16 +94,17 @@ public final class Graph {
      */
     public Graph transpose() {
         final ArrayList<Node> trNodes = new ArrayList<>(nodes.size());
-        for (Node node: nodes) {
+        for (Node node : nodes) {
             trNodes.add(new Node(node.getId(), node.getPoint()));
         }
-        for (Node node: nodes) {
+        for (Node node : nodes) {
             final Node orig = trNodes.get(node.getId());
-            for (Arc arc: node.getSuccessors()) {
+            for (Arc arc : node.getSuccessors()) {
                 if (arc.getRoadInformation().isOneWay()) {
                     final Node dest = trNodes.get(arc.getDestination().getId());
-                    dest.addSuccessor(new ArcBackward(new ArcForward(orig, dest, arc.getLength(),
-                            arc.getRoadInformation(), arc.getPoints())));
+                    dest.addSuccessor(
+                            new ArcBackward(new ArcForward(orig, dest, arc.getLength(),
+                                    arc.getRoadInformation(), arc.getPoints())));
                 }
                 else if (arc instanceof ArcForward) {
                     final Node dest = trNodes.get(arc.getDestination().getId());
@@ -124,8 +120,8 @@ public final class Graph {
 
     @Override
     public String toString() {
-        return String.format("%s[id=%s, name=%s, #nodes=%d]", getClass().getCanonicalName(),
-                getMapId(), getMapName(), size());
+        return String.format("%s[id=%s, name=%s, #nodes=%d]",
+                getClass().getCanonicalName(), getMapId(), getMapName(), size());
     }
 
 }

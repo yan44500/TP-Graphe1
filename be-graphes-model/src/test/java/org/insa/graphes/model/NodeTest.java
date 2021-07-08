@@ -33,23 +33,29 @@ public class NodeTest {
                 new RoadInformation(RoadType.UNCLASSIFIED, null, false, 1, null),
                 new ArrayList<>());
         Node.linkNodes(nodes[0], nodes[4], 0,
-                new RoadInformation(RoadType.UNCLASSIFIED, null, true, 1, null), new ArrayList<>());
+                new RoadInformation(RoadType.UNCLASSIFIED, null, true, 1, null),
+                new ArrayList<>());
         Node.linkNodes(nodes[1], nodes[2], 0,
                 new RoadInformation(RoadType.UNCLASSIFIED, null, false, 1, null),
                 new ArrayList<>());
         Node.linkNodes(nodes[2], nodes[3], 0,
-                new RoadInformation(RoadType.UNCLASSIFIED, null, true, 1, null), new ArrayList<>());
+                new RoadInformation(RoadType.UNCLASSIFIED, null, true, 1, null),
+                new ArrayList<>());
         Node.linkNodes(nodes[2], nodes[3], 0,
-                new RoadInformation(RoadType.UNCLASSIFIED, null, true, 1, null), new ArrayList<>());
+                new RoadInformation(RoadType.UNCLASSIFIED, null, true, 1, null),
+                new ArrayList<>());
         Node.linkNodes(nodes[2], nodes[3], 0,
-                new RoadInformation(RoadType.UNCLASSIFIED, null, true, 1, null), new ArrayList<>());
+                new RoadInformation(RoadType.UNCLASSIFIED, null, true, 1, null),
+                new ArrayList<>());
         Node.linkNodes(nodes[3], nodes[0], 0,
                 new RoadInformation(RoadType.UNCLASSIFIED, null, false, 1, null),
                 new ArrayList<>());
         Node.linkNodes(nodes[3], nodes[4], 0,
-                new RoadInformation(RoadType.UNCLASSIFIED, null, true, 1, null), new ArrayList<>());
+                new RoadInformation(RoadType.UNCLASSIFIED, null, true, 1, null),
+                new ArrayList<>());
         Node.linkNodes(nodes[4], nodes[0], 0,
-                new RoadInformation(RoadType.UNCLASSIFIED, null, true, 1, null), new ArrayList<>());
+                new RoadInformation(RoadType.UNCLASSIFIED, null, true, 1, null),
+                new ArrayList<>());
 
     }
 
@@ -57,7 +63,7 @@ public class NodeTest {
      * @return The first arc between from a to b, or null.
      */
     private Arc getFirstArcBetween(Node a, Node b) {
-        for (Arc arc: a.getSuccessors()) {
+        for (Arc arc : a.getSuccessors()) {
             if (arc.getDestination().equals(b)) {
                 return arc;
             }

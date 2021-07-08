@@ -30,14 +30,15 @@ public class PathTest {
     private static Arc a2b, a2c, a2e, b2c, c2d_1, c2d_2, c2d_3, c2a, d2a, d2e, e2d;
 
     // Some paths...
-    private static Path emptyPath, singleNodePath, shortPath, longPath, loopPath, longLoopPath,
-            invalidPath;
+    private static Path emptyPath, singleNodePath, shortPath, longPath, loopPath,
+            longLoopPath, invalidPath;
 
     @BeforeClass
     public static void initAll() throws IOException {
 
         // 10 and 20 meters per seconds
-        RoadInformation speed10 = new RoadInformation(RoadType.MOTORWAY, null, true, 36, ""),
+        RoadInformation speed10 =
+                new RoadInformation(RoadType.MOTORWAY, null, true, 36, ""),
                 speed20 = new RoadInformation(RoadType.MOTORWAY, null, true, 72, "");
 
         // Create nodes
@@ -65,8 +66,8 @@ public class PathTest {
         shortPath = new Path(graph, Arrays.asList(new Arc[] { a2b, b2c, c2d_1 }));
         longPath = new Path(graph, Arrays.asList(new Arc[] { a2b, b2c, c2d_1, d2e }));
         loopPath = new Path(graph, Arrays.asList(new Arc[] { a2b, b2c, c2d_1, d2a }));
-        longLoopPath = new Path(graph,
-                Arrays.asList(new Arc[] { a2b, b2c, c2d_1, d2a, a2c, c2d_3, d2a, a2b, b2c }));
+        longLoopPath = new Path(graph, Arrays
+                .asList(new Arc[] { a2b, b2c, c2d_1, d2a, a2c, c2d_3, d2a, a2b, b2c }));
         invalidPath = new Path(graph, Arrays.asList(new Arc[] { a2b, c2d_1, d2e }));
 
     }
@@ -184,7 +185,8 @@ public class PathTest {
         }
 
         // Trap construction!
-        path = Path.createFastestPathFromNodes(graph, Arrays.asList(new Node[] { nodes[1] }));
+        path = Path.createFastestPathFromNodes(graph,
+                Arrays.asList(new Node[] { nodes[1] }));
         assertEquals(nodes[1], path.getOrigin());
         assertEquals(0, path.getArcs().size());
 
@@ -219,7 +221,8 @@ public class PathTest {
         }
 
         // Trap construction!
-        path = Path.createShortestPathFromNodes(graph, Arrays.asList(new Node[] { nodes[1] }));
+        path = Path.createShortestPathFromNodes(graph,
+                Arrays.asList(new Node[] { nodes[1] }));
         assertEquals(nodes[1], path.getOrigin());
         assertEquals(0, path.getArcs().size());
 
@@ -232,12 +235,14 @@ public class PathTest {
 
     @Test(expected = IllegalArgumentException.class)
     public void testCreateFastestPathFromNodesException() {
-        Path.createFastestPathFromNodes(graph, Arrays.asList(new Node[] { nodes[1], nodes[0] }));
+        Path.createFastestPathFromNodes(graph,
+                Arrays.asList(new Node[] { nodes[1], nodes[0] }));
     }
 
     @Test(expected = IllegalArgumentException.class)
     public void testCreateShortestPathFromNodesException() {
-        Path.createShortestPathFromNodes(graph, Arrays.asList(new Node[] { nodes[1], nodes[0] }));
+        Path.createShortestPathFromNodes(graph,
+                Arrays.asList(new Node[] { nodes[1], nodes[0] }));
     }
 
 }

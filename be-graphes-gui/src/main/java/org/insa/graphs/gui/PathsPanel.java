@@ -41,23 +41,23 @@ import org.insa.graphs.model.Graph;
 import org.insa.graphs.model.Path;
 import org.insa.graphs.model.io.BinaryPathWriter;
 
-public class PathsPanel extends JPanel implements DrawingChangeListener, GraphChangeListener {
+public class PathsPanel extends JPanel
+        implements DrawingChangeListener, GraphChangeListener {
 
     /**
-     * 
+     *
      */
     private static final long serialVersionUID = 1L;
 
     private class PathPanel extends JPanel {
 
         /**
-         * 
+         *
          */
         private static final long serialVersionUID = 1L;
 
         /**
          * Simple icon that represents a unicolor rectangle.
-         *
          */
         protected class ColorIcon implements Icon {
 
@@ -103,11 +103,9 @@ public class PathsPanel extends JPanel implements DrawingChangeListener, GraphCh
         /**
          * Create a new bundle with the given path and create a new overlay
          * corresponding to the path.
-         * 
+         *
          * @param path Path for this bundle, must not be null.
-         * 
          * @throws IOException If a resource was not found.
-         * 
          */
         public PathPanel(Path path, Color color) throws IOException {
             super();
@@ -181,21 +179,24 @@ public class PathsPanel extends JPanel implements DrawingChangeListener, GraphCh
                     chooser.getSelectionModel().addChangeListener(new ChangeListener() {
                         @Override
                         public void stateChanged(ChangeEvent e) {
-                            icon.setColor(chooser.getSelectionModel().getSelectedColor());
+                            icon.setColor(
+                                    chooser.getSelectionModel().getSelectedColor());
                             colorButton.repaint();
-                            overlay.setColor(chooser.getSelectionModel().getSelectedColor());
+                            overlay.setColor(
+                                    chooser.getSelectionModel().getSelectedColor());
                             overlay.redraw();
                         }
                     });
 
-                    JColorChooser.createDialog(getTopLevelAncestor(), "Pick a new color", true,
-                            chooser, new ActionListener() {
+                    JColorChooser.createDialog(getTopLevelAncestor(),
+                            "Pick a new color", true, chooser, new ActionListener() {
                                 @Override
                                 public void actionPerformed(ActionEvent e) {
-                                    icon.setColor(chooser.getSelectionModel().getSelectedColor());
+                                    icon.setColor(chooser.getSelectionModel()
+                                            .getSelectedColor());
                                     colorButton.repaint();
-                                    overlay.setColor(
-                                            chooser.getSelectionModel().getSelectedColor());
+                                    overlay.setColor(chooser.getSelectionModel()
+                                            .getSelectedColor());
                                     overlay.redraw();
                                 }
                             }, new ActionListener() {
@@ -206,14 +207,14 @@ public class PathsPanel extends JPanel implements DrawingChangeListener, GraphCh
                                     overlay.setColor(originalColor);
                                     overlay.redraw();
                                 }
-                            }).setVisible(true);
-                    ;
+                            }).setVisible(true);;
 
                 }
             });
 
-            Image saveImg = ImageIO.read(getClass().getResourceAsStream("/save-icon.png"))
-                    .getScaledInstance(14, 14, java.awt.Image.SCALE_SMOOTH);
+            Image saveImg =
+                    ImageIO.read(getClass().getResourceAsStream("/save-icon.png"))
+                            .getScaledInstance(14, 14, java.awt.Image.SCALE_SMOOTH);
             JButton saveButton = new JButton(new ImageIcon(saveImg));
             saveButton.setFocusPainted(false);
             saveButton.setFocusable(false);
@@ -224,16 +225,18 @@ public class PathsPanel extends JPanel implements DrawingChangeListener, GraphCh
                 @Override
                 public void actionPerformed(ActionEvent e) {
                     String filepath = String.format("path_%s_%d_%d.path",
-                            path.getGraph().getMapId().toLowerCase().replaceAll("[^a-z0-9_]", ""),
+                            path.getGraph().getMapId().toLowerCase()
+                                    .replaceAll("[^a-z0-9_]", ""),
                             path.getOrigin().getId(), path.getDestination().getId());
-                    JFileChooser chooser = FileUtils.createFileChooser(FolderType.PathOutput,
-                            filepath);
+                    JFileChooser chooser = FileUtils
+                            .createFileChooser(FolderType.PathOutput, filepath);
 
-                    if (chooser
-                            .showSaveDialog(getTopLevelAncestor()) == JFileChooser.APPROVE_OPTION) {
+                    if (chooser.showSaveDialog(
+                            getTopLevelAncestor()) == JFileChooser.APPROVE_OPTION) {
                         File file = chooser.getSelectedFile();
-                        try (BinaryPathWriter writer = new BinaryPathWriter(new DataOutputStream(
-                                    new BufferedOutputStream(new FileOutputStream(file))))) {
+                        try (BinaryPathWriter writer = new BinaryPathWriter(
+                                new DataOutputStream(new BufferedOutputStream(
+                                        new FileOutputStream(file))))) {
                             writer.writePath(path);
                         }
                         catch (IOException e1) {
@@ -245,8 +248,9 @@ public class PathsPanel extends JPanel implements DrawingChangeListener, GraphCh
                 }
             });
 
-            Image newimg = ImageIO.read(getClass().getResourceAsStream("/delete-icon.png"))
-                    .getScaledInstance(14, 14, java.awt.Image.SCALE_SMOOTH);
+            Image newimg =
+                    ImageIO.read(getClass().getResourceAsStream("/delete-icon.png"))
+                            .getScaledInstance(14, 14, java.awt.Image.SCALE_SMOOTH);
             JButton deleteButton = new JButton(new ImageIcon(newimg));
             deleteButton.setFocusPainted(false);
             deleteButton.setFocusable(false);
@@ -273,7 +277,6 @@ public class PathsPanel extends JPanel implements DrawingChangeListener, GraphCh
 
         /**
          * Re-draw the current overlay (if any) on the new drawing.
-         * 
          */
         public void updateOverlay() {
             PathOverlay oldOverlay = this.overlay;
@@ -287,7 +290,7 @@ public class PathsPanel extends JPanel implements DrawingChangeListener, GraphCh
 
         /*
          * (non-Javadoc)
-         * 
+         *
          * @see java.lang.Object#toString()
          */
         public String toString() {
@@ -312,7 +315,8 @@ public class PathsPanel extends JPanel implements DrawingChangeListener, GraphCh
 
     public void addPath(Path path) {
         try {
-            this.add(new PathPanel(path, ColorUtils.getColor(this.getComponentCount())));
+            this.add(
+                    new PathPanel(path, ColorUtils.getColor(this.getComponentCount())));
             this.setVisible(true);
             this.revalidate();
             this.repaint();
@@ -333,7 +337,7 @@ public class PathsPanel extends JPanel implements DrawingChangeListener, GraphCh
 
     @Override
     public void newGraphLoaded(Graph graph) {
-        for (Component c: this.getComponents()) {
+        for (Component c : this.getComponents()) {
             if (c instanceof PathPanel) {
                 ((PathPanel) c).overlay.delete();
             }
@@ -351,7 +355,7 @@ public class PathsPanel extends JPanel implements DrawingChangeListener, GraphCh
 
     @Override
     public void onRedrawRequest() {
-        for (Component c: this.getComponents()) {
+        for (Component c : this.getComponents()) {
             if (c instanceof PathPanel) {
                 ((PathPanel) c).updateOverlay();
             }

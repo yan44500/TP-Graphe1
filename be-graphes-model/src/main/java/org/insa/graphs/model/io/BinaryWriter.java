@@ -6,7 +6,6 @@ import java.io.IOException;
 
 /**
  * Base class for writing binary file.
- *
  */
 public abstract class BinaryWriter implements AutoCloseable, Closeable {
 
@@ -15,7 +14,7 @@ public abstract class BinaryWriter implements AutoCloseable, Closeable {
 
     /**
      * Create a new BinaryWriter that writes to the given output stream.
-     * 
+     *
      * @param dos Stream to write to.
      */
     protected BinaryWriter(DataOutputStream dos) {
@@ -29,9 +28,8 @@ public abstract class BinaryWriter implements AutoCloseable, Closeable {
 
     /**
      * Write a 24-bits integer in BigEndian order to the output stream.
-     * 
+     *
      * @param value Value to write.
-     * 
      * @throws IOException if an error occurs while writing to the stream.
      */
     protected void write24bits(int value) throws IOException {

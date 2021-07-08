@@ -41,8 +41,8 @@ public class BellmanFordAlgorithm extends ShortestPathAlgorithm {
         boolean found = false;
         for (int i = 0; !found && i < nbNodes; ++i) {
             found = true;
-            for (Node node: graph.getNodes()) {
-                for (Arc arc: node.getSuccessors()) {
+            for (Node node : graph.getNodes()) {
+                for (Arc arc : node.getSuccessors()) {
 
                     // Small test to check allowed roads...
                     if (!data.isAllowed(arc)) {
@@ -54,14 +54,16 @@ public class BellmanFordAlgorithm extends ShortestPathAlgorithm {
                     double oldDistance = distances[arc.getDestination().getId()];
                     double newDistance = distances[node.getId()] + w;
 
-                    if (Double.isInfinite(oldDistance) && Double.isFinite(newDistance)) {
+                    if (Double.isInfinite(oldDistance)
+                            && Double.isFinite(newDistance)) {
                         notifyNodeReached(arc.getDestination());
                     }
 
                     // Check if new distances would be better, if so update...
                     if (newDistance < oldDistance) {
                         found = false;
-                        distances[arc.getDestination().getId()] = distances[node.getId()] + w;
+                        distances[arc.getDestination().getId()] =
+                                distances[node.getId()] + w;
                         predecessorArcs[arc.getDestination().getId()] = arc;
                     }
                 }
@@ -91,7 +93,8 @@ public class BellmanFordAlgorithm extends ShortestPathAlgorithm {
             Collections.reverse(arcs);
 
             // Create the final solution.
-            solution = new ShortestPathSolution(data, Status.OPTIMAL, new Path(graph, arcs));
+            solution = new ShortestPathSolution(data, Status.OPTIMAL,
+                    new Path(graph, arcs));
         }
 
         return solution;

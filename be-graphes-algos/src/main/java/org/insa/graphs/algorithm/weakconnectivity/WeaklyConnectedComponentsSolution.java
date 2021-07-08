@@ -14,8 +14,8 @@ public class WeaklyConnectedComponentsSolution extends AbstractSolution {
         super(data);
     }
 
-    protected WeaklyConnectedComponentsSolution(WeaklyConnectedComponentsData data, Status status,
-            ArrayList<ArrayList<Node>> components) {
+    protected WeaklyConnectedComponentsSolution(WeaklyConnectedComponentsData data,
+            Status status, ArrayList<ArrayList<Node>> components) {
         super(data, status);
         this.components = components;
     }
@@ -34,14 +34,14 @@ public class WeaklyConnectedComponentsSolution extends AbstractSolution {
 
     /*
      * (non-Javadoc)
-     * 
+     *
      * @see java.lang.Object#toString()
      */
     @Override
     public String toString() {
         int nIsolated = 0;
         int nGt10 = 0;
-        for (ArrayList<Node> component: components) {
+        for (ArrayList<Node> component : components) {
             if (component.size() == 1) {
                 nIsolated += 1;
             }
@@ -49,8 +49,9 @@ public class WeaklyConnectedComponentsSolution extends AbstractSolution {
                 nGt10 += 1;
             }
         }
-        return "Found " + components.size() + " components (" + nGt10 + " with more than 10 nodes, "
-                + nIsolated + " isolated nodes) in " + getSolvingTime().getSeconds() + " seconds.";
+        return "Found " + components.size() + " components (" + nGt10
+                + " with more than 10 nodes, " + nIsolated + " isolated nodes) in "
+                + getSolvingTime().getSeconds() + " seconds.";
 
     }
 

@@ -11,7 +11,8 @@ import java.awt.geom.AffineTransform;
 import java.awt.geom.NoninvertibleTransformException;
 import java.awt.geom.Point2D;
 
-public class ZoomAndPanListener implements MouseListener, MouseMotionListener, MouseWheelListener {
+public class ZoomAndPanListener
+        implements MouseListener, MouseMotionListener, MouseWheelListener {
     public static final int DEFAULT_MIN_ZOOM_LEVEL = -20;
     public static final int DEFAULT_MAX_ZOOM_LEVEL = 10;
     public static final double DEFAULT_ZOOM_MULTIPLICATION_FACTOR = 1.2;
@@ -31,8 +32,8 @@ public class ZoomAndPanListener implements MouseListener, MouseMotionListener, M
         this.targetComponent = targetComponent;
     }
 
-    public ZoomAndPanListener(Component targetComponent, int minZoomLevel, int maxZoomLevel,
-            double zoomMultiplicationFactor) {
+    public ZoomAndPanListener(Component targetComponent, int minZoomLevel,
+            int maxZoomLevel, double zoomMultiplicationFactor) {
         this.targetComponent = targetComponent;
         this.minZoomLevel = minZoomLevel;
         this.maxZoomLevel = maxZoomLevel;
@@ -44,25 +45,20 @@ public class ZoomAndPanListener implements MouseListener, MouseMotionListener, M
         targetComponent.repaint();
     }
 
-    public void mouseClicked(MouseEvent e) {
-    }
+    public void mouseClicked(MouseEvent e) {}
 
     public void mousePressed(MouseEvent e) {
         dragStartScreen = e.getPoint();
         dragEndScreen = null;
     }
 
-    public void mouseReleased(MouseEvent e) {
-    }
+    public void mouseReleased(MouseEvent e) {}
 
-    public void mouseEntered(MouseEvent e) {
-    }
+    public void mouseEntered(MouseEvent e) {}
 
-    public void mouseExited(MouseEvent e) {
-    }
+    public void mouseExited(MouseEvent e) {}
 
-    public void mouseMoved(MouseEvent e) {
-    }
+    public void mouseMoved(MouseEvent e) {}
 
     public void mouseDragged(MouseEvent e) {
         moveCamera(e);
@@ -97,9 +93,11 @@ public class ZoomAndPanListener implements MouseListener, MouseMotionListener, M
                 if (zoomLevel < maxZoomLevel) {
                     zoomLevel++;
                     Point2D p1 = transformPoint(p);
-                    coordTransform.scale(zoomMultiplicationFactor, zoomMultiplicationFactor);
+                    coordTransform.scale(zoomMultiplicationFactor,
+                            zoomMultiplicationFactor);
                     Point2D p2 = transformPoint(p);
-                    coordTransform.translate(p2.getX() - p1.getX(), p2.getY() - p1.getY());
+                    coordTransform.translate(p2.getX() - p1.getX(),
+                            p2.getY() - p1.getY());
                     targetComponent.repaint();
                 }
             }
@@ -110,7 +108,8 @@ public class ZoomAndPanListener implements MouseListener, MouseMotionListener, M
                     coordTransform.scale(1 / zoomMultiplicationFactor,
                             1 / zoomMultiplicationFactor);
                     Point2D p2 = transformPoint(p);
-                    coordTransform.translate(p2.getX() - p1.getX(), p2.getY() - p1.getY());
+                    coordTransform.translate(p2.getX() - p1.getX(),
+                            p2.getY() - p1.getY());
                     targetComponent.repaint();
                 }
             }
@@ -120,7 +119,8 @@ public class ZoomAndPanListener implements MouseListener, MouseMotionListener, M
         }
     }
 
-    private Point2D.Float transformPoint(Point p1) throws NoninvertibleTransformException {
+    private Point2D.Float transformPoint(Point p1)
+            throws NoninvertibleTransformException {
 
         AffineTransform inverse = coordTransform.createInverse();
 
@@ -139,7 +139,8 @@ public class ZoomAndPanListener implements MouseListener, MouseMotionListener, M
 
     public void zoomIn() {
         try {
-            Point p = new Point(targetComponent.getWidth() / 2, targetComponent.getHeight() / 2);
+            Point p = new Point(targetComponent.getWidth() / 2,
+                    targetComponent.getHeight() / 2);
             zoomLevel++;
             Point2D p1 = transformPoint(p);
             coordTransform.scale(zoomMultiplicationFactor, zoomMultiplicationFactor);
@@ -154,10 +155,12 @@ public class ZoomAndPanListener implements MouseListener, MouseMotionListener, M
 
     public void zoomOut() {
         try {
-            Point p = new Point(targetComponent.getWidth() / 2, targetComponent.getHeight() / 2);
+            Point p = new Point(targetComponent.getWidth() / 2,
+                    targetComponent.getHeight() / 2);
             zoomLevel--;
             Point2D p1 = transformPoint(p);
-            coordTransform.scale(1 / zoomMultiplicationFactor, 1 / zoomMultiplicationFactor);
+            coordTransform.scale(1 / zoomMultiplicationFactor,
+                    1 / zoomMultiplicationFactor);
             Point2D p2 = transformPoint(p);
             coordTransform.translate(p2.getX() - p1.getX(), p2.getY() - p1.getY());
             targetComponent.repaint();

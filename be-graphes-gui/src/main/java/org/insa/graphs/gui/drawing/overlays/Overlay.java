@@ -6,7 +6,7 @@ public interface Overlay {
 
     /**
      * Set the color of this overlay.
-     * 
+     *
      * @param color New color for the overlay.
      */
     public void setColor(Color color);
@@ -18,7 +18,7 @@ public interface Overlay {
 
     /**
      * Show or hide this marker - A marker should be visible when created.
-     * 
+     *
      * @param visible true to show the marker, false to hide.
      */
     public void setVisible(boolean visible);

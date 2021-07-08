@@ -1,14 +1,12 @@
 package org.insa.graphs.model.io;
 
 /**
- * Exception thrown when the version of the file is not at least the expected
- * one.
- *
+ * Exception thrown when the version of the file is not at least the expected one.
  */
 public class BadVersionException extends BadFormatException {
 
     /**
-     * 
+     *
      */
     private static final long serialVersionUID = 7776317018302386042L;
 
@@ -16,7 +14,6 @@ public class BadVersionException extends BadFormatException {
     private int actualVersion, expectedVersion;
 
     /**
-     * 
      * @param actualVersion Actual version of the file.
      * @param expectedVersion Expected version of the file.
      */

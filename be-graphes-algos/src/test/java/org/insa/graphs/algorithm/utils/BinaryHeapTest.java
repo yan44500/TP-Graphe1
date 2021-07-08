@@ -8,7 +8,8 @@ public class BinaryHeapTest extends PriorityQueueTest {
     }
 
     @Override
-    public PriorityQueue<MutableInteger> createQueue(PriorityQueue<MutableInteger> queue) {
+    public PriorityQueue<MutableInteger> createQueue(
+            PriorityQueue<MutableInteger> queue) {
         return new BinaryHeap<>((BinaryHeap<MutableInteger>) queue);
     }
 

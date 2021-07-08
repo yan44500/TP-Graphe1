@@ -5,10 +5,8 @@ import java.util.Collections;
 import java.util.List;
 
 /**
- * Implementation of Arc that represents a "backward" arc in a graph, i.e., an
- * arc that is the reverse of another one. This arc only holds a reference to
- * the original arc.
- *
+ * Implementation of Arc that represents a "backward" arc in a graph, i.e., an arc that
+ * is the reverse of another one. This arc only holds a reference to the original arc.
  */
 class ArcBackward extends Arc {
 
@@ -16,9 +14,8 @@ class ArcBackward extends Arc {
     private final Arc originalArc;
 
     /**
-     * Create a new backward arc which corresponds to the reverse arc of the given
-     * arc.
-     * 
+     * Create a new backward arc which corresponds to the reverse arc of the given arc.
+     *
      * @param originalArc Original forwarc arc corresponding to this backward arc.
      */
     protected ArcBackward(Arc originalArc) {

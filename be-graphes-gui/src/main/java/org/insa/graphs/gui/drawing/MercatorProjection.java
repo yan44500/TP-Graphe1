@@ -28,10 +28,10 @@ public class MercatorProjection implements Projection {
     /**
      * Create a new MercatorProjection corresponding to the given BoundingBox and
      * maxSize.
-     * 
+     *
      * @param boundingBox Box for this projection.
-     * @param maxSize Maximum size of any side (width / height) of the image to
-     *        which this projection should draw.
+     * @param maxSize Maximum size of any side (width / height) of the image to which
+     *        this projection should draw.
      */
     public MercatorProjection(BoundingBox boundingBox, int maxSize) {
         // Find minimum/maximum longitude and latitude.
@@ -51,9 +51,8 @@ public class MercatorProjection implements Projection {
 
     /**
      * Compute the projection (without scaling) of the given latitude.
-     * 
+     *
      * @param latitude Latitude to project.
-     * 
      * @return Projection of the given latitude (without scaling).
      */
     private static double projectY(double latitude) {
@@ -62,11 +61,10 @@ public class MercatorProjection implements Projection {
     }
 
     /**
-     * Compute the dimension required for drawing a projection of the given box on
-     * an image, ensuring that none of the side of image is greater than maxSize.
-     * 
+     * Compute the dimension required for drawing a projection of the given box on an
+     * image, ensuring that none of the side of image is greater than maxSize.
+     *
      * @param maxSize Maximum side of any side of the image.
-     * 
      * @return Dimension corresponding to the preferred size for the image.
      */
     protected Dimension computeImageSize(int maxSize) {
@@ -97,7 +95,8 @@ public class MercatorProjection implements Projection {
 
     @Override
     public int longitudeToPixelX(float longitude) {
-        return (int) (width * (longitude - minLongitude) / (maxLongitude - minLongitude));
+        return (int) (width * (longitude - minLongitude)
+                / (maxLongitude - minLongitude));
     }
 
     @Override

@@ -52,9 +52,10 @@ public class ArcInspectorFactory {
         filters.add(new ArcInspector() {
             @Override
             public boolean isAllowed(Arc arc) {
-                return arc.getRoadInformation().getAccessRestrictions()
-                        .isAllowedForAny(AccessMode.MOTORCAR, EnumSet.complementOf(EnumSet
-                                .of(AccessRestriction.FORBIDDEN, AccessRestriction.PRIVATE)));
+                return arc.getRoadInformation().getAccessRestrictions().isAllowedForAny(
+                        AccessMode.MOTORCAR,
+                        EnumSet.complementOf(EnumSet.of(AccessRestriction.FORBIDDEN,
+                                AccessRestriction.PRIVATE)));
             }
 
             @Override
@@ -110,9 +111,10 @@ public class ArcInspectorFactory {
         filters.add(new ArcInspector() {
             @Override
             public boolean isAllowed(Arc arc) {
-                return arc.getRoadInformation().getAccessRestrictions()
-                        .isAllowedForAny(AccessMode.MOTORCAR, EnumSet.complementOf(EnumSet
-                                .of(AccessRestriction.FORBIDDEN, AccessRestriction.PRIVATE)));
+                return arc.getRoadInformation().getAccessRestrictions().isAllowedForAny(
+                        AccessMode.MOTORCAR,
+                        EnumSet.complementOf(EnumSet.of(AccessRestriction.FORBIDDEN,
+                                AccessRestriction.PRIVATE)));
             }
 
             @Override
@@ -141,15 +143,16 @@ public class ArcInspectorFactory {
 
             @Override
             public boolean isAllowed(Arc arc) {
-                return arc.getRoadInformation().getAccessRestrictions()
-                        .isAllowedForAny(AccessMode.FOOT, EnumSet.complementOf(EnumSet
-                                .of(AccessRestriction.FORBIDDEN, AccessRestriction.PRIVATE)));
+                return arc.getRoadInformation().getAccessRestrictions().isAllowedForAny(
+                        AccessMode.FOOT,
+                        EnumSet.complementOf(EnumSet.of(AccessRestriction.FORBIDDEN,
+                                AccessRestriction.PRIVATE)));
             }
 
             @Override
             public double getCost(Arc arc) {
-                return arc.getTravelTime(
-                        Math.min(getMaximumSpeed(), arc.getRoadInformation().getMaximumSpeed()));
+                return arc.getTravelTime(Math.min(getMaximumSpeed(),
+                        arc.getRoadInformation().getMaximumSpeed()));
             }
 
             @Override

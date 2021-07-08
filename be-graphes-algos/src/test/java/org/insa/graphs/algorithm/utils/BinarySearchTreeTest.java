@@ -8,7 +8,8 @@ public class BinarySearchTreeTest extends PriorityQueueTest {
     }
 
     @Override
-    public PriorityQueue<MutableInteger> createQueue(PriorityQueue<MutableInteger> queue) {
+    public PriorityQueue<MutableInteger> createQueue(
+            PriorityQueue<MutableInteger> queue) {
         return new BinarySearchTree<>((BinarySearchTree<MutableInteger>) queue);
     }
 

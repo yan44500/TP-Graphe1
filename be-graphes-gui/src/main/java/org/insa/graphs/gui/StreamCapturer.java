@@ -23,7 +23,7 @@ public class StreamCapturer extends OutputStream {
 
     /**
      * Create a new StreamCapturer without prefix.
-     * 
+     *
      * @param output Output JTextArea to which this stream should print.
      */
     public StreamCapturer(JTextArea output) {

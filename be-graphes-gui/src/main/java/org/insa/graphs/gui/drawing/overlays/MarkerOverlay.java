@@ -11,7 +11,7 @@ public interface MarkerOverlay extends Overlay {
 
     /**
      * Move this marker to the specified location.
-     * 
+     *
      * @param point New position for the marker.
      */
     public void moveTo(Point point);

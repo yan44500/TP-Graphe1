@@ -2,11 +2,12 @@ package org.insa.graphs.algorithm.packageswitch;
 
 import org.insa.graphs.algorithm.AbstractAlgorithm;
 
-public abstract class PackageSwitchAlgorithm extends AbstractAlgorithm<PackageSwitchObserver> {
+public abstract class PackageSwitchAlgorithm
+        extends AbstractAlgorithm<PackageSwitchObserver> {
 
     /**
      * Create a new PackageSwitchAlgorithm with the given data.
-     * 
+     *
      * @param data
      */
     protected PackageSwitchAlgorithm(PackageSwitchData data) {

@@ -4,9 +4,8 @@ import java.util.Collections;
 import java.util.List;
 
 /**
- * Implementation of Arc that represents a "forward" arc in a graph, this is the
- * arc implementation that stores data relative to the arc.
- *
+ * Implementation of Arc that represents a "forward" arc in a graph, this is the arc
+ * implementation that stores data relative to the arc.
  */
 class ArcForward extends Arc {
 
@@ -24,15 +23,15 @@ class ArcForward extends Arc {
 
     /**
      * Create a new ArcForward with the given attributes.
-     * 
+     *
      * @param origin Origin of this arc.
      * @param dest Destination of this arc.
      * @param length Length of this arc (in meters).
      * @param roadInformation Road information for this arc.
      * @param points Points representing this arc.
      */
-    protected ArcForward(Node origin, Node dest, float length, RoadInformation roadInformation,
-            List<Point> points) {
+    protected ArcForward(Node origin, Node dest, float length,
+            RoadInformation roadInformation, List<Point> points) {
         this.origin = origin;
         this.destination = dest;
         this.length = length;

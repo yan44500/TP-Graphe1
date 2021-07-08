@@ -10,7 +10,6 @@ import org.insa.graphs.model.Path;
 
 /**
  * Implementation of {@link PathReader} to read paths in binary format.
- *
  */
 public class BinaryPathReader extends BinaryReader implements PathReader {
 
@@ -20,7 +19,7 @@ public class BinaryPathReader extends BinaryReader implements PathReader {
 
     /**
      * Create a new BinaryPathReader that read from the given input stream.
-     * 
+     *
      * @param dis Input stream to read from.
      */
     public BinaryPathReader(DataInputStream dis) {
@@ -35,7 +34,8 @@ public class BinaryPathReader extends BinaryReader implements PathReader {
         checkVersionOrThrow(dis.readInt());
 
         // Read map ID and check against graph.
-        final String mapId = readFixedLengthString(BinaryGraphReader.MAP_ID_FIELD_LENGTH, "UTF-8");
+        final String mapId =
+                readFixedLengthString(BinaryGraphReader.MAP_ID_FIELD_LENGTH, "UTF-8");
 
         if (!mapId.equals(graph.getMapId())) {
             throw new MapMismatchException(mapId, graph.getMapId());
@@ -59,12 +59,10 @@ public class BinaryPathReader extends BinaryReader implements PathReader {
 
     /**
      * Read a node from the input stream and returns it.
-     * 
+     *
      * @param graph Graph containing the nodes.
-     * 
      * @return The next node in the input stream.
-     * 
-     * @throws IOException               if something occurs while reading the note.
+     * @throws IOException if something occurs while reading the note.
      * @throws IndexOutOfBoundsException if the node is not in the graph.
      */
     protected Node readNode(Graph graph) throws IOException {

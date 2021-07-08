@@ -56,13 +56,12 @@ import org.mapsforge.map.rendertheme.InternalRenderTheme;
 public class MapViewDrawing extends MapView implements Drawing {
 
     /**
-     * 
+     *
      */
     private static final long serialVersionUID = 8606967833704938092L;
 
     /**
      * Base Overlay for MapViewDrawing overlays.
-     *
      */
     private abstract class MapViewOverlay implements Overlay {
 
@@ -74,7 +73,7 @@ public class MapViewDrawing extends MapView implements Drawing {
 
         public MapViewOverlay(Layer[] layers, Color color) {
             this.layers = layers;
-            for (Layer layer: this.layers) {
+            for (Layer layer : this.layers) {
                 MapViewDrawing.this.getLayerManager().getLayers().add(layer);
             }
             this.color = color;
@@ -92,7 +91,7 @@ public class MapViewDrawing extends MapView implements Drawing {
 
         @Override
         public void setVisible(boolean visible) {
-            for (Layer layer: layers) {
+            for (Layer layer : layers) {
                 layer.setVisible(visible);
             }
         }
@@ -108,7 +107,7 @@ public class MapViewDrawing extends MapView implements Drawing {
         @Override
         public void delete() {
             Layers mlayers = MapViewDrawing.this.getLayerManager().getLayers();
-            for (Layer layer: layers) {
+            for (Layer layer : layers) {
                 mlayers.remove(layer);
             }
         }
@@ -121,7 +120,6 @@ public class MapViewDrawing extends MapView implements Drawing {
 
     /**
      * MarkerOverlay for MapViewDrawing.
-     *
      */
     private class MapViewMarkerOverlay extends MapViewOverlay implements MarkerOverlay {
 
@@ -144,10 +142,12 @@ public class MapViewDrawing extends MapView implements Drawing {
 
         @Override
         public void setColor(Color outer) {
-            this.innerColor = this.innerColor.equals(this.color) ? outer : this.innerColor;
+            this.innerColor =
+                    this.innerColor.equals(this.color) ? outer : this.innerColor;
             super.setColor(color);
             MarkerAutoScaling marker = (MarkerAutoScaling) super.layers[0];
-            marker.setImage(MarkerUtils.getMarkerForColor(color, this.innerColor, this.alphaMode));
+            marker.setImage(MarkerUtils.getMarkerForColor(color, this.innerColor,
+                    this.alphaMode));
         }
 
         @Override
@@ -163,7 +163,6 @@ public class MapViewDrawing extends MapView implements Drawing {
 
     /**
      * PathOverlay for MapViewDrawing.
-     *
      */
     private class MapViewPathOverlay extends MapViewOverlay implements PathOverlay {
 
@@ -180,19 +179,19 @@ public class MapViewDrawing extends MapView implements Drawing {
         public void setColor(Color color) {
             super.setColor(color);
             ((PolylineAutoScaling) this.layers[0]).setColor(color);
-            ((MarkerAutoScaling) this.layers[1])
-                    .setImage(MarkerUtils.getMarkerForColor(color, color, AlphaMode.TRANSPARENT));
-            ((MarkerAutoScaling) this.layers[2])
-                    .setImage(MarkerUtils.getMarkerForColor(color, color, AlphaMode.TRANSPARENT));
+            ((MarkerAutoScaling) this.layers[1]).setImage(
+                    MarkerUtils.getMarkerForColor(color, color, AlphaMode.TRANSPARENT));
+            ((MarkerAutoScaling) this.layers[2]).setImage(
+                    MarkerUtils.getMarkerForColor(color, color, AlphaMode.TRANSPARENT));
         }
 
     }
 
     /**
      * PointSetOverlay for MapViewDrawing - Not currently implemented.
-     *
      */
-    private class MapViewPointSetOverlay extends MapViewOverlay implements PointSetOverlay {
+    private class MapViewPointSetOverlay extends MapViewOverlay
+            implements PointSetOverlay {
 
         private List<Point> points = new ArrayList<>();
         private final Polygon polygon;
@@ -205,8 +204,9 @@ public class MapViewDrawing extends MapView implements Drawing {
             List<Point> h = new ArrayList<>();
 
             // lower hull
-            for (Point pt: p) {
-                while (h.size() >= 2 && !ccw(h.get(h.size() - 2), h.get(h.size() - 1), pt)) {
+            for (Point pt : p) {
+                while (h.size() >= 2
+                        && !ccw(h.get(h.size() - 2), h.get(h.size() - 1), pt)) {
                     h.remove(h.size() - 1);
                 }
                 h.add(pt);
@@ -216,7 +216,8 @@ public class MapViewDrawing extends MapView implements Drawing {
             int t = h.size() + 1;
             for (int i = p.size() - 1; i >= 0; i--) {
                 Point pt = p.get(i);
-                while (h.size() >= t && !ccw(h.get(h.size() - 2), h.get(h.size() - 1), pt)) {
+                while (h.size() >= t
+                        && !ccw(h.get(h.size() - 2), h.get(h.size() - 1), pt)) {
                     h.remove(h.size() - 1);
                 }
                 h.add(pt);
@@ -228,13 +229,14 @@ public class MapViewDrawing extends MapView implements Drawing {
 
         // ccw returns true if the three points make a counter-clockwise turn
         private boolean ccw(Point a, Point b, Point c) {
-            return ((b.getLongitude() - a.getLongitude())
-                    * (c.getLatitude() - a.getLatitude())) > ((b.getLatitude() - a.getLatitude())
+            return ((b.getLongitude() - a.getLongitude()) * (c.getLatitude()
+                    - a.getLatitude())) > ((b.getLatitude() - a.getLatitude())
                             * (c.getLongitude() - a.getLongitude()));
         }
 
         public MapViewPointSetOverlay() {
-            super(new Layer[] { new Polygon(GRAPHIC_FACTORY.createPaint(), null, GRAPHIC_FACTORY) },
+            super(new Layer[] {
+                    new Polygon(GRAPHIC_FACTORY.createPaint(), null, GRAPHIC_FACTORY) },
                     Color.BLACK);
             polygon = (Polygon) this.layers[0];
         }
@@ -242,13 +244,12 @@ public class MapViewDrawing extends MapView implements Drawing {
         @Override
         public void setColor(Color color) {
             super.setColor(color);
-            polygon.getPaintFill().setColor(GRAPHIC_FACTORY.createColor(100, color.getRed(),
-                    color.getGreen(), color.getBlue()));
+            polygon.getPaintFill().setColor(GRAPHIC_FACTORY.createColor(100,
+                    color.getRed(), color.getGreen(), color.getBlue()));
         }
 
         @Override
-        public void setWidth(int width) {
-        }
+        public void setWidth(int width) {}
 
         @Override
         public void setWidthAndColor(int width, Color color) {
@@ -260,8 +261,9 @@ public class MapViewDrawing extends MapView implements Drawing {
         public void addPoint(Point point) {
             points.add(point);
             this.points = convexHull(points);
-            polygon.setPoints(this.points.stream().map(MapViewDrawing.this::convertPoint)
-                    .collect(Collectors.toList()));
+            polygon.setPoints(
+                    this.points.stream().map(MapViewDrawing.this::convertPoint)
+                            .collect(Collectors.toList()));
             polygon.requestRedraw();
         }
 
@@ -340,14 +342,15 @@ public class MapViewDrawing extends MapView implements Drawing {
 
     /*
      * (non-Javadoc)
-     * 
+     *
      * @see org.mapsforge.map.awt.view.MapView#paint(java.awt.Graphics)
      */
     @Override
     public void paint(Graphics graphics) {
         super.paint(graphics);
         if (this.zoomControls != null) {
-            this.zoomControls.setZoomLevel(this.getModel().mapViewPosition.getZoomLevel());
+            this.zoomControls
+                    .setZoomLevel(this.getModel().mapViewPosition.getZoomLevel());
             this.zoomControls.draw((Graphics2D) graphics,
                     getWidth() - this.zoomControls.getWidth() - 20,
                     this.getHeight() - this.zoomControls.getHeight() - 10, this);
@@ -357,7 +360,7 @@ public class MapViewDrawing extends MapView implements Drawing {
 
     /*
      * (non-Javadoc)
-     * 
+     *
      * @see org.insa.graphics.drawing.Drawing#clear()
      */
     @Override
@@ -368,14 +371,15 @@ public class MapViewDrawing extends MapView implements Drawing {
 
     /*
      * (non-Javadoc)
-     * 
+     *
      * @see org.insa.graphics.drawing.Drawing#clearOverlays()
      */
     @Override
     public void clearOverlays() {
         Layers layers = getLayerManager().getLayers();
-        for (Layer layer: layers) {
-            if (layer instanceof PolylineAutoScaling || layer instanceof MarkerAutoScaling) {
+        for (Layer layer : layers) {
+            if (layer instanceof PolylineAutoScaling
+                    || layer instanceof MarkerAutoScaling) {
                 getLayerManager().getLayers().remove(layer, false);
             }
         }
@@ -389,22 +393,25 @@ public class MapViewDrawing extends MapView implements Drawing {
     private TileRendererLayer createTileRendererLayer(TileCache tileCache,
             MapDataStore mapDataStore, IMapViewPosition mapViewPosition,
             HillsRenderConfig hillsRenderConfig) {
-        TileRendererLayer tileRendererLayer = new TileRendererLayer(tileCache, mapDataStore,
-                mapViewPosition, false, true, false, GRAPHIC_FACTORY, hillsRenderConfig) {
-            @Override
-            public boolean onTap(LatLong tapLatLong, org.mapsforge.core.model.Point layerXY,
-                    org.mapsforge.core.model.Point tapXY) {
-                if (zoomControls.contains(new java.awt.Point((int) tapXY.x, (int) tapXY.y))) {
-                    return false;
-                }
-                Point pt = new Point((float) tapLatLong.getLongitude(),
-                        (float) tapLatLong.getLatitude());
-                for (DrawingClickListener listener: MapViewDrawing.this.drawingClickListeners) {
-                    listener.mouseClicked(pt);
-                }
-                return true;
-            }
-        };
+        TileRendererLayer tileRendererLayer =
+                new TileRendererLayer(tileCache, mapDataStore, mapViewPosition, false,
+                        true, false, GRAPHIC_FACTORY, hillsRenderConfig) {
+                    @Override
+                    public boolean onTap(LatLong tapLatLong,
+                            org.mapsforge.core.model.Point layerXY,
+                            org.mapsforge.core.model.Point tapXY) {
+                        if (zoomControls.contains(
+                                new java.awt.Point((int) tapXY.x, (int) tapXY.y))) {
+                            return false;
+                        }
+                        Point pt = new Point((float) tapLatLong.getLongitude(),
+                                (float) tapLatLong.getLatitude());
+                        for (DrawingClickListener listener : MapViewDrawing.this.drawingClickListeners) {
+                            listener.mouseClicked(pt);
+                        }
+                        return true;
+                    }
+                };
         tileRendererLayer.setXmlRenderTheme(InternalRenderTheme.DEFAULT);
         return tileRendererLayer;
     }
@@ -426,9 +433,10 @@ public class MapViewDrawing extends MapView implements Drawing {
     }
 
     @Override
-    public MarkerOverlay drawMarker(Point point, Color outer, Color inner, AlphaMode mode) {
-        return new MapViewMarkerOverlay(createMarker(point, outer, inner, mode), outer, inner,
-                mode);
+    public MarkerOverlay drawMarker(Point point, Color outer, Color inner,
+            AlphaMode mode) {
+        return new MapViewMarkerOverlay(createMarker(point, outer, inner, mode), outer,
+                inner, mode);
     }
 
     @Override
@@ -448,24 +456,26 @@ public class MapViewDrawing extends MapView implements Drawing {
         // Tile cache
         TileCache tileCache = AwtUtil.createTileCache(tileSize,
                 getModel().frameBufferModel.getOverdrawFactor(), 1024,
-                new File(System.getProperty("java.io.tmpdir"), UUID.randomUUID().toString()));
+                new File(System.getProperty("java.io.tmpdir"),
+                        UUID.randomUUID().toString()));
 
         // Layers
         Layers layers = getLayerManager().getLayers();
 
         MapDataStore mapDataStore = new MapFile(file);
-        TileRendererLayer tileRendererLayer = createTileRendererLayer(tileCache, mapDataStore,
-                getModel().mapViewPosition, null);
+        TileRendererLayer tileRendererLayer = createTileRendererLayer(tileCache,
+                mapDataStore, getModel().mapViewPosition, null);
         layers.add(tileRendererLayer);
         BoundingBox boundingBox = mapDataStore.boundingBox();
 
         final Model model = getModel();
         if (model.mapViewPosition.getZoomLevel() == 0
                 || !boundingBox.contains(model.mapViewPosition.getCenter())) {
-            byte zoomLevel = LatLongUtils.zoomForBounds(model.mapViewDimension.getDimension(),
-                    boundingBox, model.displayModel.getTileSize());
-            model.mapViewPosition
-                    .setMapPosition(new MapPosition(boundingBox.getCenterPoint(), zoomLevel));
+            byte zoomLevel =
+                    LatLongUtils.zoomForBounds(model.mapViewDimension.getDimension(),
+                            boundingBox, model.displayModel.getTileSize());
+            model.mapViewPosition.setMapPosition(
+                    new MapPosition(boundingBox.getCenterPoint(), zoomLevel));
             zoomControls.setZoomLevel(zoomLevel);
         }
 
@@ -485,16 +495,17 @@ public class MapViewDrawing extends MapView implements Drawing {
     public PathOverlay drawPath(Path path, Color color, boolean markers) {
         PolylineAutoScaling line = new PolylineAutoScaling(1, color);
         ArrayList<Point> points = new ArrayList<>(path.getArcs().size() * 4);
-        for (Arc arc: path.getArcs()) {
+        for (Arc arc : path.getArcs()) {
             points.addAll(arc.getPoints());
         }
         line.addAll(points);
         PathOverlay overlay = null;
         if (markers) {
-            MarkerAutoScaling origin = createMarker(path.getOrigin().getPoint(), color, color,
-                    AlphaMode.TRANSPARENT),
-                    destination = createMarker(path.getDestination().getPoint(), color, color,
-                            AlphaMode.TRANSPARENT);
+            MarkerAutoScaling origin =
+                    createMarker(path.getOrigin().getPoint(), color, color,
+                            AlphaMode.TRANSPARENT),
+                    destination = createMarker(path.getDestination().getPoint(), color,
+                            color, AlphaMode.TRANSPARENT);
             overlay = new MapViewPathOverlay(line, origin, destination);
         }
         else {

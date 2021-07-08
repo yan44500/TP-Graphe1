@@ -7,18 +7,15 @@ import java.util.EnumSet;
  * <p>
  * Class containing access restrictions for roads/arcs.
  * </p>
- * 
  * <p>
- * This class maps transport modes to their restriction and provide interface
- * based on EnumSet to query restrictions.
+ * This class maps transport modes to their restriction and provide interface based on
+ * EnumSet to query restrictions.
  * </p>
- * 
  * <p>
- * To each transport is associated at most one restriction per road (no
- * restriction corresponds to {@link AccessRestriction#UNKNOWN} but a road can
- * have different restrictions for different modes.
+ * To each transport is associated at most one restriction per road (no restriction
+ * corresponds to {@link AccessRestriction#UNKNOWN} but a road can have different
+ * restrictions for different modes.
  * </p>
- *
  */
 public class AccessRestrictions {
 
@@ -73,24 +70,20 @@ public class AccessRestrictions {
 
         /**
          * {@code EnumSet} containing all possible transport modes.
-         * 
-         * 
          */
         public static final EnumSet<AccessMode> ALL = EnumSet.allOf(AccessMode.class);
 
         /**
          * {@code EnumSet} containing all vehicle transport modes.
-         * 
          */
-        public static final EnumSet<AccessMode> VEHICLE = EnumSet.range(AccessMode.BICYCLE,
-                AccessMode.PUBLIC_TRANSPORT);
+        public static final EnumSet<AccessMode> VEHICLE =
+                EnumSet.range(AccessMode.BICYCLE, AccessMode.PUBLIC_TRANSPORT);
 
         /**
          * {@code EnumSet} containing all motorized vehicle transport modes.
-         * 
          */
-        public static final EnumSet<AccessMode> MOTOR_VEHICLE = EnumSet
-                .range(AccessMode.SMALL_MOTORCYCLE, AccessMode.PUBLIC_TRANSPORT);
+        public static final EnumSet<AccessMode> MOTOR_VEHICLE =
+                EnumSet.range(AccessMode.SMALL_MOTORCYCLE, AccessMode.PUBLIC_TRANSPORT);
     }
 
     /**
@@ -103,53 +96,52 @@ public class AccessRestrictions {
     public enum AccessRestriction {
 
         /**
-         * 
+         *
          */
         ALLOWED,
 
         /**
-         * 
+         *
          */
         FORBIDDEN,
 
         /**
-         * 
+         *
          */
         PRIVATE,
 
         /**
-         * 
+         *
          */
         DESTINATION,
 
         /**
-         * 
+         *
          */
         DELIVERY,
 
         /**
-         * 
+         *
          */
         CUSTOMERS,
 
         /**
-         * 
+         *
          */
         FORESTRY,
 
         /**
-         * 
+         *
          */
         UNKNOWN;
 
         /**
          * {@code EnumSet} corresponding to restrictions that are not totally private.
-         * 
          */
-        public static final EnumSet<AccessRestriction> ALLOWED_FOR_SOMETHING = EnumSet.of(
-                AccessRestriction.ALLOWED, AccessRestriction.DESTINATION,
-                AccessRestriction.DESTINATION, AccessRestriction.DELIVERY,
-                AccessRestriction.CUSTOMERS, AccessRestriction.FORESTRY);
+        public static final EnumSet<AccessRestriction> ALLOWED_FOR_SOMETHING =
+                EnumSet.of(AccessRestriction.ALLOWED, AccessRestriction.DESTINATION,
+                        AccessRestriction.DESTINATION, AccessRestriction.DELIVERY,
+                        AccessRestriction.CUSTOMERS, AccessRestriction.FORESTRY);
 
     }
 
@@ -161,16 +153,15 @@ public class AccessRestrictions {
      */
     public AccessRestrictions() {
         this.restrictions = new EnumMap<>(AccessMode.class);
-        for (AccessMode mode: AccessMode.values()) {
+        for (AccessMode mode : AccessMode.values()) {
             this.restrictions.put(mode, AccessRestriction.UNKNOWN);
         }
     }
 
     /**
      * Create a new AccessRestrictions instances with the given restrictions.
-     * 
-     * @param restrictions Map of restrictions for this instance of
-     *                     AccessRestrictions.
+     *
+     * @param restrictions Map of restrictions for this instance of AccessRestrictions.
      */
     public AccessRestrictions(EnumMap<AccessMode, AccessRestriction> restrictions) {
         this.restrictions = restrictions;
@@ -178,9 +169,8 @@ public class AccessRestrictions {
 
     /**
      * Retrieve the restriction corresponding to the given mode.
-     * 
+     *
      * @param mode Mode for which the restriction should be retrieved.
-     * 
      * @return Restriction for the given mode.
      */
     public AccessRestriction getRestrictionFor(AccessMode mode) {
@@ -190,24 +180,22 @@ public class AccessRestrictions {
     /**
      * Check if the restriction associated with the given mode is one of the given
      * restrictions.
-     * 
-     * @param mode         Mode for which to check the restrictions.
+     *
+     * @param mode Mode for which to check the restrictions.
      * @param restrictions List of queried restrictions for the mode.
-     * 
      * @return {@code true} if the restriction of the given mode is one of the given
      *         restrictions.
      */
-    public boolean isAllowedForAny(AccessMode mode, EnumSet<AccessRestriction> restrictions) {
+    public boolean isAllowedForAny(AccessMode mode,
+            EnumSet<AccessRestriction> restrictions) {
         return restrictions.contains(getRestrictionFor(mode));
     }
 
     /**
-     * Check if the restriction for the given mode corresponds to the given
-     * restriction.
-     * 
-     * @param mode        Mode for which the restriction should be checked.
+     * Check if the restriction for the given mode corresponds to the given restriction.
+     *
+     * @param mode Mode for which the restriction should be checked.
      * @param restriction Restriction to check against.
-     * 
      * @return {@code true} if the restriction of the given mode corresponds to the
      *         given restriction.
      */
@@ -218,10 +206,9 @@ public class AccessRestrictions {
     /**
      * Check if the restriction associated to each given mode is one of the
      * restrictions. The restriction may not be the same for all modes.
-     * 
-     * @param modes        Modes for which restrictions should be checked.
+     *
+     * @param modes Modes for which restrictions should be checked.
      * @param restrictions Set of wanted restrictions for the modes.
-     * 
      * @return {@code true} if all the given modes are allowed for any of the given
      *         restrictions.
      */

@@ -34,34 +34,33 @@ public class WeaklyConnectedComponentsAlgorithm
 
     /**
      * Notify all observers that the algorithm is entering a new component.
-     * 
+     *
      * @param curNode Starting node for the component.
      */
     protected void notifyStartComponent(Node curNode) {
-        for (WeaklyConnectedComponentObserver obs: getObservers()) {
+        for (WeaklyConnectedComponentObserver obs : getObservers()) {
             obs.notifyStartComponent(curNode);
         }
     }
 
     /**
-     * Notify all observers that a new node has been found for the current
-     * component.
-     * 
+     * Notify all observers that a new node has been found for the current component.
+     *
      * @param node New node found for the current component.
      */
     protected void notifyNewNodeInComponent(Node node) {
-        for (WeaklyConnectedComponentObserver obs: getObservers()) {
+        for (WeaklyConnectedComponentObserver obs : getObservers()) {
             obs.notifyNewNodeInComponent(node);
         }
     }
 
     /**
      * Notify all observers that the algorithm has computed a new component.
-     * 
+     *
      * @param nodes List of nodes in the component.
      */
     protected void notifyEndComponent(ArrayList<Node> nodes) {
-        for (WeaklyConnectedComponentObserver obs: getObservers()) {
+        for (WeaklyConnectedComponentObserver obs : getObservers()) {
             obs.notifyEndComponent(nodes);
         }
     }
@@ -77,8 +76,8 @@ public class WeaklyConnectedComponentsAlgorithm
             res.add(new HashSet<Integer>());
         }
 
-        for (Node node: getInputData().getGraph().getNodes()) {
-            for (Arc arc: node.getSuccessors()) {
+        for (Node node : getInputData().getGraph().getNodes()) {
+            for (Arc arc : node.getSuccessors()) {
                 res.get(node.getId()).add(arc.getDestination().getId());
                 if (arc.getRoadInformation().isOneWay()) {
                     res.get(arc.getDestination().getId()).add(node.getId());
@@ -90,15 +89,15 @@ public class WeaklyConnectedComponentsAlgorithm
     }
 
     /**
-     * Apply a breadth first search algorithm on the given undirected graph
-     * (adjacency list), starting at node cur, and marking nodes in marked.
-     * 
+     * Apply a breadth first search algorithm on the given undirected graph (adjacency
+     * list), starting at node cur, and marking nodes in marked.
+     *
      * @param marked
      * @param cur
-     * 
      * @return
      */
-    protected ArrayList<Node> bfs(ArrayList<HashSet<Integer>> ugraph, boolean[] marked, int cur) {
+    protected ArrayList<Node> bfs(ArrayList<HashSet<Integer>> ugraph, boolean[] marked,
+            int cur) {
         Graph graph = getInputData().getGraph();
         ArrayList<Node> component = new ArrayList<Node>();
 
@@ -118,7 +117,7 @@ public class WeaklyConnectedComponentsAlgorithm
             // Notify observers
             notifyNewNodeInComponent(node);
 
-            for (Integer destId: ugraph.get(node.getId())) {
+            for (Integer destId : ugraph.get(node.getId())) {
                 Node dest = graph.get(destId);
                 if (!marked[dest.getId()]) {
                     queue.add(destId);
@@ -149,11 +148,11 @@ public class WeaklyConnectedComponentsAlgorithm
             components.add(this.bfs(ugraph, marked, cur));
 
             // Find next non-marked
-            for (; cur < marked.length && marked[cur]; ++cur)
-                ;
+            for (; cur < marked.length && marked[cur]; ++cur);
         }
 
-        return new WeaklyConnectedComponentsSolution(getInputData(), Status.OPTIMAL, components);
+        return new WeaklyConnectedComponentsSolution(getInputData(), Status.OPTIMAL,
+                components);
     }
 
 }

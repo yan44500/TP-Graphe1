@@ -12,14 +12,15 @@ public class ShortestPathData extends AbstractInputData {
 
     /**
      * Construct a new instance of ShortestPathInputData with the given parameters.
-     * 
+     *
      * @param graph Graph in which the path should be looked for.
      * @param origin Origin node of the path.
      * @param destination Destination node of the path.
-     * @param arcInspector Filter for arcs (used to allow only a specific set of
-     *        arcs in the graph to be used).
+     * @param arcInspector Filter for arcs (used to allow only a specific set of arcs in
+     *        the graph to be used).
      */
-    public ShortestPathData(Graph graph, Node origin, Node destination, ArcInspector arcInspector) {
+    public ShortestPathData(Graph graph, Node origin, Node destination,
+            ArcInspector arcInspector) {
         super(graph, arcInspector);
         this.origin = origin;
         this.destination = destination;
@@ -41,7 +42,7 @@ public class ShortestPathData extends AbstractInputData {
 
     @Override
     public String toString() {
-        return "Shortest-path from #" + origin.getId() + " to #" + destination.getId() + " ["
-                + this.arcInspector.toString().toLowerCase() + "]";
+        return "Shortest-path from #" + origin.getId() + " to #" + destination.getId()
+                + " [" + this.arcInspector.toString().toLowerCase() + "]";
     }
 }

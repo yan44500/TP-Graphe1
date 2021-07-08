@@ -39,23 +39,29 @@ public class GraphTest {
                 new RoadInformation(RoadType.UNCLASSIFIED, null, false, 1, null),
                 new ArrayList<>());
         Node.linkNodes(nodes[0], nodes[4], 0,
-                new RoadInformation(RoadType.UNCLASSIFIED, null, true, 1, null), new ArrayList<>());
+                new RoadInformation(RoadType.UNCLASSIFIED, null, true, 1, null),
+                new ArrayList<>());
         Node.linkNodes(nodes[1], nodes[2], 0,
                 new RoadInformation(RoadType.UNCLASSIFIED, null, false, 1, null),
                 new ArrayList<>());
         Node.linkNodes(nodes[2], nodes[3], 0,
-                new RoadInformation(RoadType.UNCLASSIFIED, null, true, 1, null), new ArrayList<>());
+                new RoadInformation(RoadType.UNCLASSIFIED, null, true, 1, null),
+                new ArrayList<>());
         Node.linkNodes(nodes[2], nodes[3], 0,
-                new RoadInformation(RoadType.UNCLASSIFIED, null, true, 1, null), new ArrayList<>());
+                new RoadInformation(RoadType.UNCLASSIFIED, null, true, 1, null),
+                new ArrayList<>());
         Node.linkNodes(nodes[2], nodes[3], 0,
-                new RoadInformation(RoadType.UNCLASSIFIED, null, true, 1, null), new ArrayList<>());
+                new RoadInformation(RoadType.UNCLASSIFIED, null, true, 1, null),
+                new ArrayList<>());
         Node.linkNodes(nodes[3], nodes[0], 0,
                 new RoadInformation(RoadType.UNCLASSIFIED, null, false, 1, null),
                 new ArrayList<>());
         Node.linkNodes(nodes[3], nodes[4], 0,
-                new RoadInformation(RoadType.UNCLASSIFIED, null, true, 1, null), new ArrayList<>());
+                new RoadInformation(RoadType.UNCLASSIFIED, null, true, 1, null),
+                new ArrayList<>());
         Node.linkNodes(nodes[4], nodes[0], 0,
-                new RoadInformation(RoadType.UNCLASSIFIED, null, true, 1, null), new ArrayList<>());
+                new RoadInformation(RoadType.UNCLASSIFIED, null, true, 1, null),
+                new ArrayList<>());
 
         graph = new Graph("ID", "", Arrays.asList(nodes), null);
 
@@ -66,7 +72,7 @@ public class GraphTest {
      */
     private List<Arc> getArcsBetween(Node a, Node b) {
         List<Arc> arcs = new ArrayList<>();
-        for (Arc arc: a.getSuccessors()) {
+        for (Arc arc : a.getSuccessors()) {
             if (arc.getDestination().equals(b)) {
                 arcs.add(arc);
             }

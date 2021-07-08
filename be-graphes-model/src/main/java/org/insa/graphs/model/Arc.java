@@ -4,18 +4,16 @@ import java.util.List;
 
 /**
  * <p>
- * Interface representing an arc in the graph. {@code Arc} is an interface and
- * not a class to allow us to represent two-ways roads in a memory efficient
- * manner (without having to duplicate attributes).
+ * Interface representing an arc in the graph. {@code Arc} is an interface and not a
+ * class to allow us to represent two-ways roads in a memory efficient manner (without
+ * having to duplicate attributes).
  * </p>
- * 
  * <p>
  * Arc should never be created manually but always using the
  * {@link Node#linkNodes(Node, Node, float, RoadInformation, java.util.ArrayList)}
  * method to ensure proper instantiation of the {@link ArcForward} and
  * {@link ArcBackward} classes.
  * </p>
- *
  */
 public abstract class Arc {
 
@@ -36,9 +34,8 @@ public abstract class Arc {
 
     /**
      * Compute the time required to travel this arc if moving at the given speed.
-     * 
+     *
      * @param speed Speed to compute the travel time.
-     * 
      * @return Time (in seconds) required to travel this arc at the given speed (in
      *         kilometers-per-hour).
      */
@@ -49,9 +46,8 @@ public abstract class Arc {
     /**
      * Compute and return the minimum time required to travel this arc, or the time
      * required to travel this arc at the maximum speed allowed.
-     * 
+     *
      * @return Minimum time required to travel this arc, in seconds.
-     * 
      * @see Arc#getTravelTime(double)
      */
     public double getMinimumTravelTime() {

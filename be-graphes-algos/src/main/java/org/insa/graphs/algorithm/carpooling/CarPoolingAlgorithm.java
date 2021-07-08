@@ -2,7 +2,8 @@ package org.insa.graphs.algorithm.carpooling;
 
 import org.insa.graphs.algorithm.AbstractAlgorithm;
 
-public abstract class CarPoolingAlgorithm extends AbstractAlgorithm<CarPoolingObserver> {
+public abstract class CarPoolingAlgorithm
+        extends AbstractAlgorithm<CarPoolingObserver> {
 
     protected CarPoolingAlgorithm(CarPoolingData data) {
         super(data);

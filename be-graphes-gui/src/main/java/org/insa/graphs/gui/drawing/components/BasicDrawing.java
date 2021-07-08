@@ -45,7 +45,7 @@ import org.insa.graphs.model.GraphStatistics.BoundingBox;
 public class BasicDrawing extends JPanel implements Drawing {
 
     /**
-     * 
+     *
      */
     private static final long serialVersionUID = 96779785877771827L;
 
@@ -125,7 +125,8 @@ public class BasicDrawing extends JPanel implements Drawing {
         private Color innerColor;
         private final AlphaMode alphaMode;
 
-        public BasicMarkerOverlay(Point point, Color color, Color inner, AlphaMode alphaMode) {
+        public BasicMarkerOverlay(Point point, Color color, Color inner,
+                AlphaMode alphaMode) {
             super(color);
             this.point = point;
             this.image = MarkerUtils.getMarkerForColor(color, inner, alphaMode);
@@ -146,7 +147,8 @@ public class BasicDrawing extends JPanel implements Drawing {
         public void setColor(Color color) {
             this.innerColor = this.innerColor.equals(this.color) ? color : innerColor;
             super.setColor(color);
-            this.image = MarkerUtils.getMarkerForColor(color, this.innerColor, alphaMode);
+            this.image =
+                    MarkerUtils.getMarkerForColor(color, this.innerColor, alphaMode);
         }
 
         @Override
@@ -161,8 +163,8 @@ public class BasicDrawing extends JPanel implements Drawing {
             int px = projection.longitudeToPixelX(getPoint().getLongitude());
             int py = projection.latitudeToPixelY(getPoint().getLatitude());
 
-            graphics.drawImage(this.image, px - MARKER_WIDTH / 2, py - MARKER_HEIGHT, MARKER_WIDTH,
-                    MARKER_HEIGHT, BasicDrawing.this);
+            graphics.drawImage(this.image, px - MARKER_WIDTH / 2, py - MARKER_HEIGHT,
+                    MARKER_WIDTH, MARKER_HEIGHT, BasicDrawing.this);
         }
 
     };
@@ -175,8 +177,8 @@ public class BasicDrawing extends JPanel implements Drawing {
         // Origin / Destination markers.
         private BasicMarkerOverlay origin, destination;
 
-        public BasicPathOverlay(List<Point> points, Color color, BasicMarkerOverlay origin,
-                BasicMarkerOverlay destination) {
+        public BasicPathOverlay(List<Point> points, Color color,
+                BasicMarkerOverlay origin, BasicMarkerOverlay destination) {
             super(color);
             this.points = points;
             this.origin = origin;
@@ -244,8 +246,8 @@ public class BasicDrawing extends JPanel implements Drawing {
 
         public BasicPointSetOverlay() {
             super(Color.BLACK);
-            this.image = new BufferedImage(BasicDrawing.this.width, BasicDrawing.this.height,
-                    BufferedImage.TYPE_4BYTE_ABGR);
+            this.image = new BufferedImage(BasicDrawing.this.width,
+                    BasicDrawing.this.height, BufferedImage.TYPE_4BYTE_ABGR);
             this.graphics = image.createGraphics();
             this.graphics.setBackground(new Color(0, 0, 0, 0));
         }
@@ -307,7 +309,6 @@ public class BasicDrawing extends JPanel implements Drawing {
 
     /**
      * Class encapsulating a set of overlays.
-     *
      */
     private class BasicOverlays {
 
@@ -316,8 +317,8 @@ public class BasicDrawing extends JPanel implements Drawing {
 
         public synchronized void draw(Graphics2D g) {
             // Clear overlays.
-            for (ArrayList<BasicOverlay> arr: this.overlays) {
-                for (BasicOverlay overlay: arr) {
+            for (ArrayList<BasicOverlay> arr : this.overlays) {
+                for (BasicOverlay overlay : arr) {
                     overlay.draw(g);
                 }
             }
@@ -334,7 +335,7 @@ public class BasicDrawing extends JPanel implements Drawing {
 
         public void clear(boolean repaint) {
             // Clear overlays.
-            for (ArrayList<BasicOverlay> arr: this.overlays) {
+            for (ArrayList<BasicOverlay> arr : this.overlays) {
                 arr.clear();
             }
             // Repaint if requested.
@@ -397,7 +398,6 @@ public class BasicDrawing extends JPanel implements Drawing {
 
     /**
      * Create a new BasicDrawing.
-     * 
      */
     public BasicDrawing() {
         setLayout(null);
@@ -440,7 +440,7 @@ public class BasicDrawing extends JPanel implements Drawing {
                 catch (NoninvertibleTransformException e) {
                     return;
                 }
-                for (DrawingClickListener listener: drawingClickListeners) {
+                for (DrawingClickListener listener : drawingClickListeners) {
                     listener.mouseClicked(lonlat);
                 }
             }
@@ -476,7 +476,7 @@ public class BasicDrawing extends JPanel implements Drawing {
 
     /*
      * (non-Javadoc)
-     * 
+     *
      * @see org.insa.graphics.drawing.Drawing#clear()
      */
     @Override
@@ -490,7 +490,7 @@ public class BasicDrawing extends JPanel implements Drawing {
 
     /*
      * (non-Javadoc)
-     * 
+     *
      * @see org.insa.graphics.drawing.Drawing#clearOverlays()
      */
     @Override
@@ -508,16 +508,14 @@ public class BasicDrawing extends JPanel implements Drawing {
     /**
      * Return the longitude and latitude corresponding to the given position of the
      * MouseEvent.
-     * 
+     *
      * @param event MouseEvent from which longitude/latitude should be retrieved.
-     * 
      * @return Point representing the projection of the MouseEvent position in the
      *         graph/map.
-     * 
-     * @throws NoninvertibleTransformException if the actual transformation is
-     *         invalid.
+     * @throws NoninvertibleTransformException if the actual transformation is invalid.
      */
-    protected Point getLongitudeLatitude(MouseEvent event) throws NoninvertibleTransformException {
+    protected Point getLongitudeLatitude(MouseEvent event)
+            throws NoninvertibleTransformException {
         // Get the point using the inverse transform of the Zoom/Pan object, this gives
         // us
         // a point within the drawing box (between [0, 0] and [width, height]).
@@ -531,9 +529,8 @@ public class BasicDrawing extends JPanel implements Drawing {
 
     /*
      * (non-Javadoc)
-     * 
-     * @see
-     * org.insa.graphics.drawing.Drawing#addDrawingClickListener(org.insa.graphics.
+     *
+     * @see org.insa.graphics.drawing.Drawing#addDrawingClickListener(org.insa.graphics.
      * drawing.DrawingClickListener)
      */
     @Override
@@ -543,7 +540,7 @@ public class BasicDrawing extends JPanel implements Drawing {
 
     /*
      * (non-Javadoc)
-     * 
+     *
      * @see org.insa.graphics.drawing.Drawing#removeDrawingClickListener(org.insa.
      * graphics.drawing.DrawingClickListener)
      */
@@ -552,13 +549,16 @@ public class BasicDrawing extends JPanel implements Drawing {
         this.drawingClickListeners.remove(listener);
     }
 
-    public BasicMarkerOverlay createMarker(Point point, Color outer, Color inner, AlphaMode mode) {
+    public BasicMarkerOverlay createMarker(Point point, Color outer, Color inner,
+            AlphaMode mode) {
         return new BasicMarkerOverlay(point, outer, inner, mode);
     }
 
     @Override
-    public MarkerOverlay drawMarker(Point point, Color outer, Color inner, AlphaMode mode) {
-        return (MarkerOverlay) this.overlays.add(createMarker(point, outer, inner, mode));
+    public MarkerOverlay drawMarker(Point point, Color outer, Color inner,
+            AlphaMode mode) {
+        return (MarkerOverlay) this.overlays
+                .add(createMarker(point, outer, inner, mode));
     }
 
     @Override
@@ -575,17 +575,18 @@ public class BasicDrawing extends JPanel implements Drawing {
 
     /**
      * Draw the given arc.
-     * 
+     *
      * @param arc Arc to draw.
-     * @param palette Palette to use to retrieve color and width for arc, or null to
-     *        use current settings.
+     * @param palette Palette to use to retrieve color and width for arc, or null to use
+     *        current settings.
      */
     protected void drawArc(Arc arc, GraphPalette palette, boolean repaint) {
         List<Point> pts = arc.getPoints();
         if (!pts.isEmpty()) {
             if (palette != null) {
                 this.graphGraphics.setColor(palette.getColorForArc(arc));
-                this.graphGraphics.setStroke(new BasicStroke(palette.getWidthForArc(arc)));
+                this.graphGraphics
+                        .setStroke(new BasicStroke(palette.getWidthForArc(arc)));
             }
             Iterator<Point> it1 = pts.iterator();
             Point prev = it1.next();
@@ -608,7 +609,7 @@ public class BasicDrawing extends JPanel implements Drawing {
 
     /**
      * Initialize the drawing for the given graph.
-     * 
+     *
      * @param graph
      */
     protected void initialize(Graph graph) {
@@ -633,7 +634,8 @@ public class BasicDrawing extends JPanel implements Drawing {
 
         // Special projection for non-realistic maps...
         if (graph.getMapId().startsWith("0x")) {
-            projection = new PlateCarreProjection(extendedBox, MAXIMUM_DRAWING_WIDTH / 4);
+            projection =
+                    new PlateCarreProjection(extendedBox, MAXIMUM_DRAWING_WIDTH / 4);
         }
         else {
             projection = new MercatorProjection(extendedBox, MAXIMUM_DRAWING_WIDTH);
@@ -679,8 +681,8 @@ public class BasicDrawing extends JPanel implements Drawing {
         this.removeMouseMotionListener(zoomAndPanListener);
         this.removeMouseWheelListener(zoomAndPanListener);
 
-        for (Node node: graph.getNodes()) {
-            for (Arc arc: node.getSuccessors()) {
+        for (Node node : graph.getNodes()) {
+            for (Arc arc : node.getSuccessors()) {
                 // Draw arcs only if there are one-way arcs or if origin is lower than
                 // destination, avoid drawing two-ways arc twice.
                 if (arc.getRoadInformation().isOneWay()
@@ -710,7 +712,7 @@ public class BasicDrawing extends JPanel implements Drawing {
         List<Point> points = new ArrayList<Point>();
         if (!path.isEmpty()) {
             points.add(path.getOrigin().getPoint());
-            for (Arc arc: path.getArcs()) {
+            for (Arc arc : path.getArcs()) {
                 Iterator<Point> itPoint = arc.getPoints().iterator();
                 // Discard origin each time
                 itPoint.next();
@@ -721,7 +723,8 @@ public class BasicDrawing extends JPanel implements Drawing {
         }
         BasicMarkerOverlay origin = null, destination = null;
         if (markers && !path.isEmpty()) {
-            origin = createMarker(path.getOrigin().getPoint(), color, color, AlphaMode.TRANSPARENT);
+            origin = createMarker(path.getOrigin().getPoint(), color, color,
+                    AlphaMode.TRANSPARENT);
             destination = createMarker(path.getDestination().getPoint(), color, color,
                     AlphaMode.TRANSPARENT);
         }
