@@ -81,7 +81,7 @@ public class ArcInspectorFactory {
 
         @Override
         public boolean isAllowed(Arc arc) {
-            return true;
+            return forCarsL.isAllowed(arc) ;
         }
 
         @Override
@@ -108,7 +108,7 @@ public class ArcInspectorFactory {
     } ;
 
      // Non-private roads for pedestrian and bicycle:
-    static ArcInspector forBicyclesT = new ArcInspector() {
+    static ArcInspector forPedestrianT = new ArcInspector() {
         
         static final int maxPedestrianSpeed = 5 ;
         
@@ -155,7 +155,7 @@ public class ArcInspectorFactory {
         filters.add(allArcsL) ;
         filters.add(forCarsL) ;
         filters.add(forCarsT) ;
-        filters.add(forBicyclesT);
+        filters.add(forPedestrianT);
 
         // Add your own filters here (do not forget to implement toString()
         // to get an understandable output!):

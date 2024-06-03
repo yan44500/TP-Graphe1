@@ -8,7 +8,10 @@ public class DijkstraAlgorithm extends ShortestPathAlgorithm {
 
     @Override
     protected ShortestPathSolution doRun() {
+        // First step: get data from the input problem.
+        // The getInputData method is inherited from parent class ShortestPathAlgorithm
         final ShortestPathData data = getInputData();
+        
         ShortestPathSolution solution = null;
         // TODO:
         return solution;
