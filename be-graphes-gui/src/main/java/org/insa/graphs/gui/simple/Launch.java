@@ -21,9 +21,8 @@ public class Launch {
 
     /**
      * Create a new Drawing inside a JFrame an return it.
-     * 
+     *
      * @return The created drawing.
-     * 
      * @throws Exception if something wrong happens when creating the graph.
      */
     public static Drawing createDrawing() throws Exception {
@@ -45,29 +44,36 @@ public class Launch {
 
     public static void main(String[] args) throws Exception {
 
-        // Visit these directory to see the list of available files on Commetud.
-        final String mapName = "/home/commetud/3eme Annee MIC/Graphes-et-Algorithmes/Maps/insa.mapgr";
-        final String pathName = "/home/commetud/3eme Annee MIC/Graphes-et-Algorithmes/Paths/path_fr31insa_rangueil_r2.path";
+        // visit these directory to see the list of available files on commetud.
+        final String mapName =
+                "/mnt/commetud/3eme Annee MIC/Graphes-et-Algorithmes/Maps/insa.mapgr";
+        final String pathName =
+                "/mnt/commetud/3eme Annee MIC/Graphes-et-Algorithmes/Paths/path_fr31insa_rangueil_r2.path";
 
-        // Create a graph reader.
-        final GraphReader reader = new BinaryGraphReader(
-                new DataInputStream(new BufferedInputStream(new FileInputStream(mapName))));
+        final Graph graph;
+        final Path path;
 
-        // TODO: Read the graph.
-        final Graph graph = null;
+        // create a graph reader
+        try (final GraphReader reader = new BinaryGraphReader(new DataInputStream(
+                new BufferedInputStream(new FileInputStream(mapName))))) {
 
-        // Create the drawing:
+            // TODO: read the graph
+            graph = null;
+        }
+
+        // create the drawing
         final Drawing drawing = createDrawing();
 
-        // TODO: Draw the graph on the drawing.
+        // TODO: draw the graph on the drawing
 
-        // TODO: Create a PathReader.
-        final PathReader pathReader = null;
+        // TODO: create a path reader
+        try (final PathReader pathReader = null) {
 
-        // TODO: Read the path.
-        final Path path = null;
+            // TODO: read the path
+            path = null;
+        }
 
-        // TODO: Draw the path.
+        // TODO: draw the path on the drawing
     }
 
 }

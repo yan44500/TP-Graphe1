@@ -24,7 +24,17 @@ public final class Point {
                 * Math.cos(Math.toRadians(p2.getLatitude()));
         double cosLong =
                 Math.cos(Math.toRadians(p2.getLongitude() - p1.getLongitude()));
-        return EARTH_RADIUS * Math.acos(sinLat + cosLat * cosLong);
+
+        double koef = sinLat + cosLat * cosLong;
+
+        if (koef >= 1.0) {
+            koef = 1.0;
+        }
+        if (koef <= -1.0) {
+            koef = -1.0;
+        }
+
+        return (EARTH_RADIUS * Math.acos(koef));
     }
 
     // Longitude and latitude of the point.

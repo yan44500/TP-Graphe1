@@ -16,8 +16,7 @@ import java.util.List;
  * Nodes are comparable based on their ID.
  * </p>
  */
-public final class Node implements Comparable<Node> {
-
+public final class Node {
     /**
      * <p>
      * Link the two given nodes with one or two arcs (depending on roadInformation),
@@ -38,13 +37,13 @@ public final class Node implements Comparable<Node> {
      */
     public static Arc linkNodes(Node origin, Node destination, float length,
             RoadInformation roadInformation, ArrayList<Point> points) {
-        final Arc arc;
+        Arc arc = null;
         if (roadInformation.isOneWay()) {
             arc = new ArcForward(origin, destination, length, roadInformation, points);
             origin.addSuccessor(arc);
         }
         else {
-            final Arc d2o;
+            Arc d2o;
             if (origin.getId() < destination.getId()) {
                 arc = new ArcForward(origin, destination, length, roadInformation,
                         points);
@@ -138,17 +137,6 @@ public final class Node implements Comparable<Node> {
             return getId() == ((Node) other).getId();
         }
         return false;
-    }
-
-    /**
-     * Compare the ID of this node with the ID of the given node.
-     *
-     * @param other Node to compare this node with.
-     * @see java.lang.Comparable#compareTo(java.lang.Object)
-     */
-    @Override
-    public int compareTo(Node other) {
-        return Integer.compare(getId(), other.getId());
     }
 
 }

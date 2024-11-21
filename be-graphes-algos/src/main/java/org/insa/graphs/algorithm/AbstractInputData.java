@@ -74,7 +74,10 @@ public abstract class AbstractInputData {
      *         {@link GraphStatistics#NO_MAXIMUM_SPEED} if none is set.
      */
     public int getMaximumSpeed() {
-        return this.arcInspector.getMaximumSpeed();
+        final int inspectorMaxSpeed = this.arcInspector.getMaximumSpeed();
+        return inspectorMaxSpeed == GraphStatistics.NO_MAXIMUM_SPEED
+                ? getGraph().getGraphInformation().getMaximumSpeed()
+                : inspectorMaxSpeed;
     }
 
     /**

@@ -6,7 +6,7 @@ import org.insa.graphs.model.GraphStatistics;
 
 /**
  * This class can be used to indicate to an algorithm which arcs can be used and the
- * costs of the usable arcs..
+ * costs of the usable arcs.
  */
 public interface ArcInspector {
 
