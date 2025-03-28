@@ -26,6 +26,7 @@ public class BinaryPathReader extends BinaryReader implements PathReader {
         super(MAGIC_NUMBER, VERSION, dis);
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public Path readPath(Graph graph) throws IOException {
 

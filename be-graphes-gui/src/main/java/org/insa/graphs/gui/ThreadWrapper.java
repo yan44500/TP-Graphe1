@@ -37,7 +37,7 @@ public class ThreadWrapper implements RunningAction {
         return thread != null && thread.isAlive();
     }
 
-    @SuppressWarnings("deprecation")
+    @SuppressWarnings("removal")
     @Override
     public void interrupt() {
         thread.stop();
